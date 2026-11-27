@@ -3,608 +3,724 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import {
   ArrowUpRight,
-  Leaf,
+  Building2,
   Target,
   Eye,
+  HeartHandshake,
   ShieldCheck,
   Users,
-  Lightbulb,
-  Sprout,
+  Leaf,
+  Utensils,
+  CheckCircle2,
 } from "lucide-react";
 
 export const metadata = {
-  title: "About Us | Clan Urban Private Limited",
+  title: "About Us",
   description:
-    "Discover Clan Urban's vision, mission and approach to building better food experiences.",
+    "Get to know Clan Urban Private Limited, a fresh meat and non-vegetarian food brand focused on chicken, mutton, fish and seafood for individual customers.",
+  keywords: [
+    "About Clan Urban",
+    "Clan Urban Private Limited",
+    "fresh meat brand",
+    "fresh chicken and mutton",
+    "fish and seafood",
+    "non vegetarian food brand",
+  ],
+  openGraph: {
+    title: "About Us | Clan Urban",
+    description:
+      "Discover Clan Urban's story, purpose and commitment to the fresh meat and non-vegetarian food category.",
+    type: "website",
+  },
 };
 
-const green = "#76df20";
-const darkGreen = "#064b2c";
-
-const values = [
-  {
-    icon: Leaf,
-    title: "Food First",
-    description:
-      "Food is at the heart of what we do. We focus on creating meaningful food experiences for everyday consumers.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Quality & Trust",
-    description:
-      "We believe strong consumer relationships are built through consistency, responsibility and trust.",
-  },
-  {
-    icon: Users,
-    title: "Customer Focus",
-    description:
-      "We put customer needs at the centre of our thinking, decisions and experiences.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Innovation",
-    description:
-      "We embrace new ideas, technology and better ways of connecting people with food.",
-  },
-];
+const green = "#0b4b2b";
+const lime = "#8bdc35";
+const dark = "#14231a";
+const muted = "#66736a";
 
 const container = {
   width: "min(1180px, calc(100% - 48px))",
   margin: "0 auto",
 };
 
-const sectionLabel = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "10px",
-  color: "#168044",
-  fontSize: "11px",
-  fontWeight: 800,
-  letterSpacing: "2px",
-};
+const values = [
+  {
+    Icon: ShieldCheck,
+    title: "Quality Consciousness",
+    description:
+      "Recognising the importance of quality and responsible practices in the fresh meat category.",
+  },
+  {
+    Icon: HeartHandshake,
+    title: "Customer Focus",
+    description:
+      "Keeping individual customers and their food preferences at the centre of our brand approach.",
+  },
+  {
+    Icon: CheckCircle2,
+    title: "Transparency",
+    description:
+      "Believing in clear product information and honest communication with customers.",
+  },
+  {
+    Icon: Users,
+    title: "Responsibility",
+    description:
+      "Valuing responsible decisions, continuous learning and attention to detail.",
+  },
+];
 
-const heading = {
-  fontFamily: "Outfit, sans-serif",
-  fontSize: "clamp(35px, 4vw, 49px)",
-  lineHeight: 1.15,
-  letterSpacing: "-1.5px",
-  margin: "20px 0",
-};
+const categories = [
+  {
+    Icon: Utensils,
+    title: "Chicken",
+    description: "A versatile choice for everyday meals and different recipes.",
+  },
+  {
+    Icon: Building2,
+    title: "Mutton",
+    description: "A popular category for traditional dishes and special meals.",
+  },
+  {
+    Icon: Leaf,
+    title: "Fish",
+    description: "A diverse food category with many preparation possibilities.",
+  },
+  {
+    Icon: ShieldCheck,
+    title: "Seafood",
+    description: "An additional category within our non-vegetarian food focus.",
+  },
+];
 
 export default function AboutPage() {
   return (
     <>
       <Navbar />
 
-      <main
-        style={{
-          background: "#fff",
-          color: "#151a16",
-          overflow: "hidden",
-          fontFamily: "DM Sans, sans-serif",
-        }}
-      >
+      <main style={{ background: "#fff", color: dark }}>
+
         {/* HERO */}
         <section
           style={{
-            position: "relative",
-            minHeight: "620px",
-            display: "flex",
-            alignItems: "center",
-            background: darkGreen,
+            background: green,
             color: "#fff",
-            backgroundImage:
-              "linear-gradient(90deg, rgba(0,35,23,.97), rgba(0,45,29,.75), rgba(0,0,0,.2)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?q=85&w=1800')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
+            padding: "105px 0 100px",
+            position: "relative",
+            overflow: "hidden",
           }}
         >
-          <div style={container}>
-            <div style={{ maxWidth: "800px", padding: "115px 0 130px" }}>
-              <span style={{ ...sectionLabel, color: green }}>
-                <span
-                  style={{
-                    width: "26px",
-                    height: "2px",
-                    background: green,
-                  }}
-                />
-                ABOUT CLAN URBAN
-              </span>
+          <div
+            style={{
+              position: "absolute",
+              width: "430px",
+              height: "430px",
+              borderRadius: "50%",
+              background: "rgba(139,220,53,.12)",
+              filter: "blur(85px)",
+              right: "-100px",
+              top: "-130px",
+            }}
+          />
 
-              <h1
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(48px, 7vw, 82px)",
-                  lineHeight: 1.05,
-                  letterSpacing: "-3px",
-                  margin: "25px 0",
-                }}
-              >
-                Building Better
-                <br />
-                <span style={{ color: green }}>Food Experiences.</span>
-              </h1>
-
-              <p
-                style={{
-                  maxWidth: "600px",
-                  color: "rgba(255,255,255,.78)",
-                  fontSize: "16px",
-                  lineHeight: 1.9,
-                }}
-              >
-                We are building a food-focused business ecosystem that brings
-                together consumer brands, digital platforms and technology to
-                create better everyday experiences.
-              </p>
-
-              <a
-                href="#our-story"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "12px",
-                  marginTop: "25px",
-                  padding: "15px 22px",
-                  background: green,
-                  color: darkGreen,
-                  textDecoration: "none",
-                  fontSize: "13px",
-                  fontWeight: 800,
-                }}
-              >
-                Discover Our Story
-                <ArrowUpRight size={18} />
-              </a>
-            </div>
-
+          <div style={{ ...container, position: "relative" }}>
             <div
               style={{
-                position: "absolute",
-                bottom: "30px",
-                display: "flex",
-                alignItems: "center",
-                gap: "20px",
+                color: lime,
+                fontSize: "12px",
+                fontWeight: 800,
+                letterSpacing: "3px",
+                marginBottom: "20px",
               }}
             >
-              <span
-                style={{
-                  color: green,
-                  fontSize: "10px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                OUR PURPOSE
-              </span>
-              <span style={{ fontSize: "13px" }}>
-                Better Food. Better Experiences.
-              </span>
+              ABOUT CLAN URBAN
             </div>
+
+            <h1
+              style={{
+                fontSize: "clamp(42px, 7vw, 74px)",
+                lineHeight: 1.08,
+                letterSpacing: "-3px",
+                maxWidth: "850px",
+                margin: "0 0 25px",
+                fontWeight: 800,
+              }}
+            >
+              A fresh approach
+              <br />
+              to <span style={{ color: lime }}>everyday food.</span>
+            </h1>
+
+            <p
+              style={{
+                color: "rgba(255,255,255,.78)",
+                fontSize: "17px",
+                lineHeight: 1.9,
+                maxWidth: "650px",
+                margin: 0,
+              }}
+            >
+              Clan Urban Private Limited is a fresh meat and
+              non-vegetarian food brand focused on chicken, mutton,
+              fish and seafood — with individual customers at the
+              heart of our brand vision.
+            </p>
           </div>
         </section>
 
-        {/* OUR STORY */}
-        <section
-          id="our-story"
-          style={{ padding: "110px 0", background: "#fff" }}
-        >
+        {/* COMPANY INTRODUCTION */}
+        <section style={{ padding: "95px 0" }}>
           <div
             style={{
               ...container,
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 400px), 1fr))",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
               alignItems: "center",
-              gap: "65px",
+              gap: "55px",
             }}
           >
-            <div
-              style={{
-                position: "relative",
-                minHeight: "480px",
-                backgroundImage:
-                  "linear-gradient(0deg, rgba(0,35,23,.8), transparent 65%), url('https://images.unsplash.com/photo-1547592180-85f173990554?q=85&w=1000')",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            >
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: "30px",
-                  left: "30px",
-                  color: "#fff",
-                }}
-              >
-                <span
-                  style={{
-                    color: green,
-                    fontSize: "10px",
-                    fontWeight: 800,
-                    letterSpacing: "2px",
-                  }}
-                >
-                  OUR JOURNEY
-                </span>
-                <h3
-                  style={{
-                    fontFamily: "Outfit, sans-serif",
-                    fontSize: "27px",
-                    lineHeight: 1.25,
-                  }}
-                >
-                  Creating meaningful
-                  <br />
-                  connections through food.
-                </h3>
-              </div>
-
-              <div
-                style={{
-                  position: "absolute",
-                  right: "-12px",
-                  bottom: "-12px",
-                  width: "125px",
-                  height: "125px",
-                  background: green,
-                  color: darkGreen,
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  fontWeight: 900,
-                  letterSpacing: "2px",
-                  fontSize: "11px",
-                }}
-              >
-                <Leaf size={27} />
-                FOOD
-                <br />
-                FOCUSED
-              </div>
-            </div>
-
             <div>
-              <span style={sectionLabel}>WHO WE ARE</span>
+              <div
+                style={{
+                  color: green,
+                  fontSize: "12px",
+                  fontWeight: 800,
+                  letterSpacing: "2px",
+                  marginBottom: "16px",
+                }}
+              >
+                WHO WE ARE
+              </div>
 
-              <h2 style={heading}>
-                More than food.
-                <br />
-                <span style={{ color: "#168044" }}>
-                  A vision for better living.
-                </span>
+              <h2
+                style={{
+                  fontSize: "clamp(32px, 4vw, 48px)",
+                  lineHeight: 1.15,
+                  letterSpacing: "-1.8px",
+                  margin: "0 0 22px",
+                }}
+              >
+                Introducing Clan Urban.
               </h2>
 
-              <p style={{ color: "#68716b", lineHeight: 1.9, fontSize: "14px" }}>
-                Clan Urban Private Limited is a food-focused company with a
-                vision to build consumer brands and connected digital
-                experiences around the evolving needs of everyday consumers.
-              </p>
-
-              <p style={{ color: "#68716b", lineHeight: 1.9, fontSize: "14px" }}>
-                We believe the future of food is shaped by quality, convenience,
-                trust and technology. Our approach is to bring these elements
-                together through thoughtful business ideas and strong consumer
-                experiences.
-              </p>
-
-              <p style={{ color: "#68716b", lineHeight: 1.9, fontSize: "14px" }}>
-                From developing food brands to exploring technology-led
-                solutions, we aim to create an ecosystem that makes food
-                experiences more accessible, convenient and meaningful.
-              </p>
-
-              <a
-                href="/businesses"
+              <p
                 style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  marginTop: "20px",
-                  paddingBottom: "8px",
-                  color: darkGreen,
-                  borderBottom: `2px solid ${green}`,
-                  textDecoration: "none",
-                  fontWeight: 700,
-                  fontSize: "13px",
+                  color: muted,
+                  fontSize: "15px",
+                  lineHeight: 1.9,
+                  margin: "0 0 18px",
                 }}
               >
-                Explore Our Businesses
-                <ArrowUpRight size={17} />
-              </a>
+                Clan Urban Private Limited is focused on the fresh
+                meat and non-vegetarian food segment. Our product
+                categories include chicken, mutton, fish and seafood.
+              </p>
+
+              <p
+                style={{
+                  color: muted,
+                  fontSize: "15px",
+                  lineHeight: 1.9,
+                  margin: "0 0 18px",
+                }}
+              >
+                We are building our brand around the everyday food
+                preferences of individual customers, with an emphasis
+                on product awareness, customer understanding and a
+                quality-conscious approach.
+              </p>
+
+              <p
+                style={{
+                  color: muted,
+                  fontSize: "15px",
+                  lineHeight: 1.9,
+                  margin: 0,
+                }}
+              >
+                Our goal is to develop a recognisable food brand that
+                customers can learn about, understand and connect with.
+              </p>
+            </div>
+
+            <div
+              style={{
+                minHeight: "370px",
+                background:
+                  "linear-gradient(135deg, #eaf5e5, #f7faf5)",
+                borderRadius: "20px",
+                padding: "35px",
+                display: "grid",
+                placeItems: "center",
+                textAlign: "center",
+              }}
+            >
+              <div>
+                <Building2
+                  size={68}
+                  color={green}
+                  strokeWidth={1.5}
+                />
+
+                <h3
+                  style={{
+                    fontSize: "30px",
+                    letterSpacing: "-1px",
+                    margin: "22px 0 12px",
+                  }}
+                >
+                  CLAN URBAN
+                </h3>
+
+                <div
+                  style={{
+                    color: green,
+                    fontWeight: 800,
+                    fontSize: "12px",
+                    letterSpacing: "3px",
+                    marginBottom: "20px",
+                  }}
+                >
+                  PRIVATE LIMITED
+                </div>
+
+                <p
+                  style={{
+                    maxWidth: "310px",
+                    color: muted,
+                    fontSize: "14px",
+                    lineHeight: 1.8,
+                    margin: "0 auto",
+                  }}
+                >
+                  A brand focused on fresh meat and non-vegetarian
+                  food for individual customers.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
         {/* MISSION AND VISION */}
         <section
-          id="vision"
-          style={{ padding: "100px 0", background: "#f5f8f4" }}
+          style={{
+            background: "#f5f8f3",
+            padding: "90px 0",
+          }}
         >
           <div style={container}>
-            <div style={{ textAlign: "center", marginBottom: "55px" }}>
-              <span style={sectionLabel}>OUR DIRECTION</span>
+            <div style={{ textAlign: "center", marginBottom: "45px" }}>
+              <div
+                style={{
+                  color: green,
+                  fontSize: "12px",
+                  fontWeight: 800,
+                  letterSpacing: "2px",
+                  marginBottom: "15px",
+                }}
+              >
+                OUR PURPOSE
+              </div>
 
-              <h2 style={heading}>
-                What drives <span style={{ color: "#168044" }}>us forward.</span>
+              <h2
+                style={{
+                  fontSize: "clamp(32px, 4vw, 46px)",
+                  letterSpacing: "-1.6px",
+                  margin: 0,
+                }}
+              >
+                What guides our journey.
               </h2>
-
-              <p style={{ color: "#68716b", lineHeight: 1.8 }}>
-                Our mission and vision guide the way we think, build and grow.
-              </p>
             </div>
 
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
-                gap: "25px",
+                gridTemplateColumns:
+                  "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
+                gap: "22px",
               }}
             >
-              {[
-                {
-                  icon: Target,
-                  number: "01 / OUR MISSION",
-                  title: "Better Food. Better Experiences.",
-                  description:
-                    "To create meaningful food experiences through consumer-focused brands, quality-led thinking and technology-enabled solutions.",
-                  dark: false,
-                },
-                {
-                  icon: Eye,
-                  number: "02 / OUR VISION",
-                  title: "Building a Better Food Ecosystem.",
-                  description:
-                    "To build a connected food ecosystem that brings brands, consumers and technology closer together.",
-                  dark: true,
-                },
-              ].map((item) => {
-                const Icon = item.icon;
+              <article
+                style={{
+                  background: green,
+                  color: "#fff",
+                  borderRadius: "16px",
+                  padding: "35px",
+                }}
+              >
+                <div style={{ color: lime, marginBottom: "25px" }}>
+                  <Target size={40} />
+                </div>
 
-                return (
-                  <article
-                    key={item.number}
-                    style={{
-                      position: "relative",
-                      overflow: "hidden",
-                      padding: "42px",
-                      minHeight: "310px",
-                      background: item.dark ? darkGreen : "#fff",
-                      color: item.dark ? "#fff" : "#151a16",
-                      border: item.dark ? "none" : "1px solid #e9eee9",
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: "55px",
-                        height: "55px",
-                        display: "grid",
-                        placeItems: "center",
-                        background: green,
-                        color: darkGreen,
-                      }}
-                    >
-                      <Icon size={27} />
-                    </div>
+                <div
+                  style={{
+                    color: lime,
+                    fontSize: "11px",
+                    fontWeight: 800,
+                    letterSpacing: "2px",
+                    marginBottom: "12px",
+                  }}
+                >
+                  OUR MISSION
+                </div>
 
-                    <span
-                      style={{
-                        display: "block",
-                        marginTop: "28px",
-                        color: green,
-                        fontSize: "10px",
-                        fontWeight: 800,
-                        letterSpacing: "2px",
-                      }}
-                    >
-                      {item.number}
-                    </span>
+                <h3
+                  style={{
+                    fontSize: "27px",
+                    letterSpacing: "-1px",
+                    lineHeight: 1.3,
+                    margin: "0 0 17px",
+                  }}
+                >
+                  Making fresh meat a more informed food choice.
+                </h3>
 
-                    <h3
-                      style={{
-                        position: "relative",
-                        zIndex: 1,
-                        fontFamily: "Outfit, sans-serif",
-                        fontSize: "30px",
-                        lineHeight: 1.2,
-                        margin: "15px 0",
-                      }}
-                    >
-                      {item.title}
-                    </h3>
+                <p
+                  style={{
+                    color: "rgba(255,255,255,.76)",
+                    fontSize: "14px",
+                    lineHeight: 1.9,
+                    margin: 0,
+                  }}
+                >
+                  Our mission is to build a customer-focused food
+                  brand that values product awareness, quality
+                  consciousness and clear communication.
+                </p>
+              </article>
 
-                    <p
-                      style={{
-                        position: "relative",
-                        zIndex: 1,
-                        color: item.dark ? "rgba(255,255,255,.72)" : "#68716b",
-                        fontSize: "13px",
-                        lineHeight: 1.8,
-                      }}
-                    >
-                      {item.description}
-                    </p>
-                  </article>
-                );
-              })}
+              <article
+                style={{
+                  background: "#fff",
+                  border: "1px solid #e5ece2",
+                  borderRadius: "16px",
+                  padding: "35px",
+                }}
+              >
+                <div style={{ color: green, marginBottom: "25px" }}>
+                  <Eye size={40} />
+                </div>
+
+                <div
+                  style={{
+                    color: green,
+                    fontSize: "11px",
+                    fontWeight: 800,
+                    letterSpacing: "2px",
+                    marginBottom: "12px",
+                  }}
+                >
+                  OUR VISION
+                </div>
+
+                <h3
+                  style={{
+                    fontSize: "27px",
+                    letterSpacing: "-1px",
+                    lineHeight: 1.3,
+                    margin: "0 0 17px",
+                  }}
+                >
+                  Building a trusted name in fresh food.
+                </h3>
+
+                <p
+                  style={{
+                    color: muted,
+                    fontSize: "14px",
+                    lineHeight: 1.9,
+                    margin: 0,
+                  }}
+                >
+                  Our vision is to develop Clan Urban into a
+                  recognisable fresh meat brand that puts customer
+                  needs, food awareness and responsible practices
+                  at the centre of its growth.
+                </p>
+              </article>
             </div>
           </div>
         </section>
 
-        {/* OUR VALUES */}
-        <section style={{ padding: "110px 0", background: "#fff" }}>
+        {/* PRODUCT CATEGORIES */}
+        <section style={{ padding: "90px 0" }}>
           <div style={container}>
-            <div style={{ marginBottom: "50px" }}>
-              <span style={sectionLabel}>WHAT WE BELIEVE</span>
+            <div style={{ marginBottom: "42px" }}>
+              <div
+                style={{
+                  color: green,
+                  fontSize: "12px",
+                  fontWeight: 800,
+                  letterSpacing: "2px",
+                  marginBottom: "15px",
+                }}
+              >
+                WHAT WE FOCUS ON
+              </div>
 
-              <h2 style={heading}>
-                Our values shape
-                <br />
-                <span style={{ color: "#168044" }}>everything we build.</span>
+              <h2
+                style={{
+                  fontSize: "clamp(32px, 4vw, 46px)",
+                  letterSpacing: "-1.6px",
+                  margin: "0 0 14px",
+                }}
+              >
+                Our food categories.
               </h2>
 
               <p
                 style={{
-                  maxWidth: "600px",
-                  color: "#68716b",
-                  fontSize: "14px",
+                  color: muted,
+                  fontSize: "15px",
                   lineHeight: 1.8,
+                  maxWidth: "620px",
+                  margin: 0,
                 }}
               >
-                Strong businesses are built on strong principles. These values
-                influence how we approach our work and the experiences we want
-                to create.
+                Our brand is centred on four key categories in
+                non-vegetarian food.
               </p>
             </div>
 
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                border: "1px solid #e8eee8",
+                gridTemplateColumns:
+                  "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+                gap: "18px",
               }}
             >
-              {values.map((value, index) => {
-                const Icon = value.icon;
-
-                return (
-                  <article
-                    key={value.title}
+              {categories.map(({ Icon, title, description }) => (
+                <article
+                  key={title}
+                  style={{
+                    border: "1px solid #e5ece2",
+                    borderRadius: "14px",
+                    padding: "27px",
+                  }}
+                >
+                  <div
                     style={{
-                      padding: "30px 25px",
-                      minHeight: "250px",
-                      borderRight: "1px solid #e8eee8",
+                      width: "54px",
+                      height: "54px",
+                      display: "grid",
+                      placeItems: "center",
+                      background: "#edf7e8",
+                      color: green,
+                      borderRadius: "12px",
+                      marginBottom: "20px",
                     }}
                   >
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        color: "#168044",
-                      }}
-                    >
-                      <span style={{ fontWeight: 800, fontSize: "11px" }}>
-                        0{index + 1}
-                      </span>
-                      <Icon size={25} />
-                    </div>
+                    <Icon size={26} />
+                  </div>
 
-                    <h3
-                      style={{
-                        margin: "40px 0 12px",
-                        fontFamily: "Outfit, sans-serif",
-                        fontSize: "21px",
-                      }}
-                    >
-                      {value.title}
-                    </h3>
+                  <h3
+                    style={{
+                      fontSize: "20px",
+                      margin: "0 0 11px",
+                    }}
+                  >
+                    {title}
+                  </h3>
 
-                    <p
-                      style={{
-                        color: "#68716b",
-                        fontSize: "12px",
-                        lineHeight: 1.8,
-                      }}
-                    >
-                      {value.description}
-                    </p>
+                  <p
+                    style={{
+                      color: muted,
+                      fontSize: "14px",
+                      lineHeight: 1.8,
+                      margin: 0,
+                    }}
+                  >
+                    {description}
+                  </p>
+                </article>
+              ))}
+            </div>
 
-                    <div
-                      style={{
-                        width: "40px",
-                        height: "3px",
-                        marginTop: "20px",
-                        background: green,
-                      }}
-                    />
-                  </article>
-                );
-              })}
+            <div style={{ marginTop: "30px" }}>
+              <a
+                href="/products"
+                style={{
+                  color: green,
+                  textDecoration: "none",
+                  fontSize: "14px",
+                  fontWeight: 800,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "9px",
+                }}
+              >
+                Explore Our Products <ArrowUpRight size={17} />
+              </a>
             </div>
           </div>
         </section>
 
-        {/* CTA */}
+        {/* BRAND VALUES */}
         <section
           style={{
+            background: "#f5f8f3",
             padding: "90px 0",
-            background: darkGreen,
-            color: "#fff",
-            textAlign: "center",
           }}
         >
           <div style={container}>
-            <div
-              style={{
-                width: "65px",
-                height: "65px",
-                margin: "0 auto 25px",
-                display: "grid",
-                placeItems: "center",
-                borderRadius: "50%",
-                background: green,
-                color: darkGreen,
-              }}
-            >
-              <Sprout size={30} />
+            <div style={{ textAlign: "center", marginBottom: "45px" }}>
+              <div
+                style={{
+                  color: green,
+                  fontSize: "12px",
+                  fontWeight: 800,
+                  letterSpacing: "2px",
+                  marginBottom: "15px",
+                }}
+              >
+                OUR VALUES
+              </div>
+
+              <h2
+                style={{
+                  fontSize: "clamp(32px, 4vw, 46px)",
+                  letterSpacing: "-1.6px",
+                  margin: "0 0 14px",
+                }}
+              >
+                The principles behind our brand.
+              </h2>
+
+              <p
+                style={{
+                  color: muted,
+                  fontSize: "15px",
+                  lineHeight: 1.8,
+                  maxWidth: "590px",
+                  margin: "0 auto",
+                }}
+              >
+                The values we aim to reflect in our approach to
+                customers and the fresh food category.
+              </p>
             </div>
 
-            <span
+            <div
               style={{
-                color: green,
-                fontSize: "10px",
-                fontWeight: 800,
-                letterSpacing: "2px",
+                display: "grid",
+                gridTemplateColumns:
+                  "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+                gap: "20px",
               }}
             >
-              THE JOURNEY AHEAD
-            </span>
+              {values.map(({ Icon, title, description }) => (
+                <article
+                  key={title}
+                  style={{
+                    background: "#fff",
+                    border: "1px solid #e5ece2",
+                    borderRadius: "14px",
+                    padding: "27px",
+                  }}
+                >
+                  <div style={{ color: green, marginBottom: "22px" }}>
+                    <Icon size={30} />
+                  </div>
 
-            <h2
-              style={{
-                margin: "20px 0",
-                fontFamily: "Outfit, sans-serif",
-                fontSize: "clamp(36px, 5vw, 58px)",
-                lineHeight: 1.15,
-              }}
-            >
-              Let's build something
-              <br />
-              <span style={{ color: green }}>meaningful together.</span>
-            </h2>
+                  <h3
+                    style={{
+                      fontSize: "18px",
+                      margin: "0 0 12px",
+                    }}
+                  >
+                    {title}
+                  </h3>
 
-            <p
-              style={{
-                maxWidth: "560px",
-                margin: "0 auto",
-                color: "rgba(255,255,255,.72)",
-                fontSize: "14px",
-                lineHeight: 1.8,
-              }}
-            >
-              Have an idea, a business opportunity or a partnership in mind?
-              We'd love to hear from you.
-            </p>
+                  <p
+                    style={{
+                      color: muted,
+                      fontSize: "14px",
+                      lineHeight: 1.8,
+                      margin: 0,
+                    }}
+                  >
+                    {description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FINAL CTA */}
+        <section
+          style={{
+            background: green,
+            color: "#fff",
+            padding: "80px 0",
+          }}
+        >
+          <div
+            style={{
+              ...container,
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "25px",
+            }}
+          >
+            <div style={{ maxWidth: "650px" }}>
+              <div
+                style={{
+                  color: lime,
+                  fontSize: "12px",
+                  fontWeight: 800,
+                  letterSpacing: "2px",
+                  marginBottom: "14px",
+                }}
+              >
+                CONNECT WITH US
+              </div>
+
+              <h2
+                style={{
+                  fontSize: "clamp(30px, 4vw, 43px)",
+                  letterSpacing: "-1.5px",
+                  lineHeight: 1.2,
+                  margin: "0 0 13px",
+                }}
+              >
+                Discover the Clan Urban approach.
+              </h2>
+
+              <p
+                style={{
+                  color: "rgba(255,255,255,.75)",
+                  fontSize: "14px",
+                  lineHeight: 1.8,
+                  margin: 0,
+                }}
+              >
+                Explore our food categories and learn more about our brand.
+              </p>
+            </div>
 
             <a
               href="/contact"
               style={{
+                background: lime,
+                color: dark,
+                borderRadius: "8px",
+                padding: "16px 23px",
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "12px",
-                marginTop: "30px",
-                padding: "15px 24px",
-                background: green,
-                color: darkGreen,
+                gap: "10px",
                 textDecoration: "none",
-                fontSize: "13px",
+                fontSize: "14px",
                 fontWeight: 800,
               }}
             >
-              Connect With Us
-              <ArrowUpRight size={18} />
+              Contact Us <ArrowUpRight size={17} />
             </a>
           </div>
         </section>

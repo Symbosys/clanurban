@@ -1,17 +1,45 @@
 
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Clan Urban | Reimagining India's Food Ecosystem",
+  title: {
+    default: "Clan Urban | Fresh Meat, Chicken, Mutton & Seafood",
+    template: "%s | Clan Urban",
+  },
+
   description:
-    "Building consumer food brands, digital platforms and connected food ecosystems.",
+    "Discover Clan Urban Private Limited, a fresh meat and non-vegetarian food brand focused on chicken, mutton, fish and seafood.",
+
+  keywords: [
+    "Clan Urban",
+    "fresh meat",
+    "fresh chicken",
+    "fresh mutton",
+    "fresh fish",
+    "seafood",
+    "non vegetarian food",
+  ],
+
+  openGraph: {
+    type: "website",
+    siteName: "Clan Urban",
+    title: "Clan Urban | Fresh Meat & Non-Vegetarian Food",
+    description:
+      "Explore chicken, mutton, fish and seafood with Clan Urban.",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
     <html lang="en">

@@ -4,73 +4,81 @@ import Footer from "../components/Footer";
 import {
   ArrowUpRight,
   Users,
-  Lightbulb,
-  Target,
+  HeartHandshake,
   TrendingUp,
   BriefcaseBusiness,
+  Truck,
+  ClipboardCheck,
+  Headset,
+  Megaphone,
   GraduationCap,
-  HeartHandshake,
 } from "lucide-react";
 
 export const metadata = {
-  title: "Careers | Clan Urban Private Limited",
+  title: "Careers | Join the Clan Urban Team",
   description:
-    "Explore career opportunities and become part of Clan Urban's journey to build better food experiences.",
+    "Explore career opportunities at Clan Urban Private Limited, a fresh meat and non-vegetarian food brand. Learn about our work culture and potential career areas.",
+  keywords: [
+    "Clan Urban careers",
+    "food industry jobs",
+    "fresh meat industry careers",
+    "food retail careers",
+    "Clan Urban jobs",
+  ],
+  openGraph: {
+    title: "Careers | Clan Urban",
+    description:
+      "Discover potential career opportunities and become part of the Clan Urban journey.",
+    type: "website",
+  },
 };
 
-const green = "#76df20";
-const darkGreen = "#064b2c";
+const green = "#0b4b2b";
+const lime = "#8bdc35";
+const dark = "#14231a";
+const muted = "#66736a";
 
 const container = {
   width: "min(1180px, calc(100% - 48px))",
   margin: "0 auto",
 };
 
-const values = [
+const opportunities = [
   {
-    icon: Lightbulb,
-    title: "Think Creatively",
+    Icon: ClipboardCheck,
+    title: "Quality & Food Safety",
     description:
-      "We value fresh perspectives, curiosity and ideas that challenge conventional thinking.",
+      "Work related to quality awareness, hygiene practices, food safety and product standards.",
   },
   {
-    icon: Users,
-    title: "Work Together",
+    Icon: Truck,
+    title: "Supply Chain & Operations",
     description:
-      "We believe meaningful progress comes from collaboration, shared learning and teamwork.",
+      "Explore areas involving sourcing coordination, inventory, logistics and operational planning.",
   },
   {
-    icon: Target,
-    title: "Focus on Impact",
+    Icon: Headset,
+    title: "Customer Support",
     description:
-      "We aim to create practical solutions and meaningful experiences through our work.",
+      "Help customers with product information, enquiries and service communication.",
   },
   {
-    icon: TrendingUp,
-    title: "Keep Growing",
+    Icon: Megaphone,
+    title: "Marketing & Branding",
     description:
-      "We believe in continuous learning, experimentation and personal development.",
-  },
-];
-
-const areas = [
-  {
-    icon: BriefcaseBusiness,
-    title: "Business & Operations",
-    description:
-      "Business development, operations, planning and execution.",
+      "Contribute to brand communication, digital marketing, content and customer engagement.",
   },
   {
-    icon: GraduationCap,
-    title: "Technology & Engineering",
+    Icon: BriefcaseBusiness,
+    title: "Business & Management",
     description:
-      "Software development, digital platforms and technology exploration.",
+      "Explore business operations, administration, planning and coordination responsibilities.",
   },
   {
-    icon: HeartHandshake,
-    title: "Marketing & Customer Experience",
+    Icon: GraduationCap,
+    title: "Internships & Learning",
     description:
-      "Brand building, marketing, communication and customer engagement.",
+      "Explore potential learning opportunities for students and individuals starting their careers.",
   },
 ];
 
@@ -79,298 +87,194 @@ export default function CareersPage() {
     <>
       <Navbar />
 
-      <main
-        style={{
-          background: "#fff",
-          color: "#151a16",
-          fontFamily: "DM Sans, sans-serif",
-          overflow: "hidden",
-        }}
-      >
+      <main style={{ background: "#fff", color: dark }}>
+
         {/* HERO */}
         <section
           style={{
-            position: "relative",
-            minHeight: "600px",
-            display: "flex",
-            alignItems: "center",
+            background: green,
             color: "#fff",
-            backgroundImage:
-              "linear-gradient(90deg, rgba(0,35,23,.96), rgba(0,45,29,.78), rgba(0,0,0,.25)), url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=85&w=1800')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
+            padding: "105px 0",
+            position: "relative",
+            overflow: "hidden",
           }}
         >
-          <div style={container}>
-            <div style={{ maxWidth: "760px", padding: "110px 0" }}>
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  color: green,
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                <span
-                  style={{
-                    width: "25px",
-                    height: "2px",
-                    background: green,
-                  }}
-                />
-                CAREERS AT CLAN URBAN
-              </span>
+          <div
+            style={{
+              position: "absolute",
+              width: "430px",
+              height: "430px",
+              borderRadius: "50%",
+              background: "rgba(139,220,53,.12)",
+              filter: "blur(85px)",
+              right: "-100px",
+              top: "-130px",
+            }}
+          />
 
-              <h1
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(45px, 7vw, 80px)",
-                  lineHeight: 1.08,
-                  letterSpacing: "-3px",
-                  margin: "25px 0",
-                }}
-              >
-                Build Your Future.
-                <br />
-                <span style={{ color: green }}>
-                  Create Real Impact.
-                </span>
-              </h1>
-
-              <p
-                style={{
-                  maxWidth: "600px",
-                  color: "rgba(255,255,255,.78)",
-                  fontSize: "15px",
-                  lineHeight: 1.9,
-                }}
-              >
-                Be part of a journey focused on food, technology,
-                innovation and building meaningful consumer experiences.
-              </p>
-
-              <a
-                href="#opportunities"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "12px",
-                  marginTop: "30px",
-                  padding: "16px 25px",
-                  background: green,
-                  color: darkGreen,
-                  textDecoration: "none",
-                  fontWeight: 800,
-                  fontSize: "13px",
-                }}
-              >
-                Explore Opportunities
-                <ArrowUpRight size={18} />
-              </a>
+          <div style={{ ...container, position: "relative" }}>
+            <div
+              style={{
+                color: lime,
+                fontSize: "12px",
+                fontWeight: 800,
+                letterSpacing: "3px",
+                marginBottom: "20px",
+              }}
+            >
+              CAREERS AT CLAN URBAN
             </div>
+
+            <h1
+              style={{
+                fontSize: "clamp(42px, 7vw, 74px)",
+                lineHeight: 1.08,
+                letterSpacing: "-3px",
+                maxWidth: "850px",
+                margin: "0 0 25px",
+              }}
+            >
+              Grow with us.
+              <br />
+              Build something <span style={{ color: lime }}>meaningful.</span>
+            </h1>
+
+            <p
+              style={{
+                color: "rgba(255,255,255,.78)",
+                fontSize: "17px",
+                lineHeight: 1.9,
+                maxWidth: "620px",
+                margin: 0,
+              }}
+            >
+              We believe that building a food brand takes people with
+              curiosity, responsibility and a willingness to learn.
+              Discover the kinds of work that contribute to the
+              Clan Urban journey.
+            </p>
+
+            <a
+              href="#opportunities"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "11px",
+                background: lime,
+                color: dark,
+                padding: "16px 23px",
+                marginTop: "32px",
+                borderRadius: "7px",
+                textDecoration: "none",
+                fontSize: "14px",
+                fontWeight: 800,
+              }}
+            >
+              Explore Career Areas <ArrowUpRight size={18} />
+            </a>
           </div>
         </section>
 
         {/* INTRODUCTION */}
-        <section style={{ padding: "105px 0" }}>
+        <section style={{ padding: "90px 0" }}>
           <div
             style={{
               ...container,
               display: "grid",
               gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(100%, 350px), 1fr))",
-              gap: "65px",
+                "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
+              gap: "55px",
               alignItems: "center",
             }}
           >
             <div>
-              <span
+              <div
                 style={{
-                  color: "#168044",
-                  fontSize: "11px",
+                  color: green,
+                  fontSize: "12px",
                   fontWeight: 800,
                   letterSpacing: "2px",
+                  marginBottom: "15px",
                 }}
               >
-                WORK WITH PURPOSE
-              </span>
+                LIFE AT CLAN URBAN
+              </div>
 
               <h2
                 style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(36px, 5vw, 53px)",
+                  fontSize: "clamp(32px, 4vw, 47px)",
                   lineHeight: 1.15,
-                  margin: "20px 0",
+                  letterSpacing: "-1.8px",
+                  margin: "0 0 22px",
                 }}
               >
-                Great ideas start
-                <br />
-                <span style={{ color: "#168044" }}>
-                  with great people.
-                </span>
+                People are an important part of our journey.
               </h2>
 
               <p
                 style={{
-                  color: "#68716b",
-                  fontSize: "14px",
+                  color: muted,
+                  fontSize: "15px",
                   lineHeight: 1.9,
+                  margin: "0 0 18px",
                 }}
               >
-                At Clan Urban, we believe people and ideas are central to
-                building meaningful businesses. We value curiosity,
-                responsibility, collaboration and a willingness to learn.
+                Clan Urban is focused on the fresh meat and
+                non-vegetarian food category. Building a customer-focused
+                food brand involves people across different areas of work.
               </p>
 
               <p
                 style={{
-                  color: "#68716b",
-                  fontSize: "14px",
+                  color: muted,
+                  fontSize: "15px",
                   lineHeight: 1.9,
-                  marginTop: "15px",
+                  margin: 0,
                 }}
               >
-                Our journey brings together food-focused business ideas,
-                consumer experiences and technology. We welcome people
-                interested in contributing to that journey.
+                We value responsibility, teamwork, learning and
+                thoughtful problem-solving as we work towards our
+                business goals.
               </p>
             </div>
 
             <div
               style={{
-                minHeight: "400px",
-                backgroundImage:
-                  "url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=85&w=1100')",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-              }}
-            />
-          </div>
-        </section>
-
-        {/* CULTURE */}
-        <section
-          style={{
-            padding: "100px 0",
-            background: "#f4f8f2",
-          }}
-        >
-          <div style={container}>
-            <div
-              style={{
-                maxWidth: "680px",
-                margin: "0 auto 55px",
+                minHeight: "340px",
+                padding: "35px",
+                background: "#f0f7ec",
+                borderRadius: "20px",
+                display: "grid",
+                placeItems: "center",
                 textAlign: "center",
               }}
             >
-              <span
-                style={{
-                  color: "#168044",
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                OUR WORK PHILOSOPHY
-              </span>
+              <div>
+                <Users size={70} color={green} strokeWidth={1.5} />
 
-              <h2
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(36px, 5vw, 54px)",
-                  margin: "20px 0",
-                }}
-              >
-                The values that
-                <br />
-                <span style={{ color: "#168044" }}>
-                  move us forward.
-                </span>
-              </h2>
+                <h3
+                  style={{
+                    fontSize: "29px",
+                    letterSpacing: "-1px",
+                    margin: "20px 0 12px",
+                  }}
+                >
+                  Grow together.
+                </h3>
 
-              <p
-                style={{
-                  color: "#68716b",
-                  fontSize: "14px",
-                  lineHeight: 1.9,
-                }}
-              >
-                We believe a strong working culture is built through
-                thoughtful ideas, shared responsibility and continuous growth.
-              </p>
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns:
-                  "repeat(auto-fit, minmax(230px, 1fr))",
-                gap: "18px",
-              }}
-            >
-              {values.map((item, index) => {
-                const Icon = item.icon;
-
-                return (
-                  <article
-                    key={item.title}
-                    style={{
-                      padding: "32px 25px",
-                      background: "#fff",
-                      border: "1px solid #e7eee5",
-                      minHeight: "245px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        width: "55px",
-                        height: "55px",
-                        display: "grid",
-                        placeItems: "center",
-                        background: "#eaf7df",
-                        color: darkGreen,
-                      }}
-                    >
-                      <Icon size={25} />
-                    </div>
-
-                    <span
-                      style={{
-                        display: "block",
-                        marginTop: "27px",
-                        color: "#168044",
-                        fontSize: "10px",
-                        fontWeight: 800,
-                      }}
-                    >
-                      0{index + 1}
-                    </span>
-
-                    <h3
-                      style={{
-                        fontFamily: "Outfit, sans-serif",
-                        fontSize: "21px",
-                        margin: "10px 0",
-                      }}
-                    >
-                      {item.title}
-                    </h3>
-
-                    <p
-                      style={{
-                        color: "#68716b",
-                        fontSize: "13px",
-                        lineHeight: 1.8,
-                      }}
-                    >
-                      {item.description}
-                    </p>
-                  </article>
-                );
-              })}
+                <p
+                  style={{
+                    color: muted,
+                    fontSize: "14px",
+                    lineHeight: 1.8,
+                    maxWidth: "310px",
+                    margin: "0 auto",
+                  }}
+                >
+                  A collaborative approach to learning, responsibility
+                  and building a food brand.
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -378,175 +282,374 @@ export default function CareersPage() {
         {/* CAREER AREAS */}
         <section
           id="opportunities"
-          style={{ padding: "105px 0" }}
+          style={{
+            background: "#f5f8f3",
+            padding: "90px 0",
+          }}
         >
           <div style={container}>
-            <span
-              style={{
-                color: "#168044",
-                fontSize: "11px",
-                fontWeight: 800,
-                letterSpacing: "2px",
-              }}
-            >
-              EXPLORE YOUR INTERESTS
-            </span>
+            <div style={{ marginBottom: "45px" }}>
+              <div
+                style={{
+                  color: green,
+                  fontSize: "12px",
+                  fontWeight: 800,
+                  letterSpacing: "2px",
+                  marginBottom: "15px",
+                }}
+              >
+                CAREER AREAS
+              </div>
 
-            <h2
+              <h2
+                style={{
+                  fontSize: "clamp(32px, 4vw, 47px)",
+                  letterSpacing: "-1.7px",
+                  margin: "0 0 15px",
+                }}
+              >
+                Where could you contribute?
+              </h2>
+
+              <p
+                style={{
+                  color: muted,
+                  fontSize: "15px",
+                  lineHeight: 1.8,
+                  maxWidth: "650px",
+                  margin: 0,
+                }}
+              >
+                Explore different functional areas connected to the
+                fresh meat and food industry.
+              </p>
+            </div>
+
+            <div
               style={{
-                fontFamily: "Outfit, sans-serif",
-                fontSize: "clamp(36px, 5vw, 52px)",
-                lineHeight: 1.15,
-                margin: "20px 0",
+                display: "grid",
+                gridTemplateColumns:
+                  "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+                gap: "20px",
               }}
             >
-              Where could you
-              <br />
-              <span style={{ color: "#168044" }}>make a difference?</span>
-            </h2>
+              {opportunities.map(({ Icon, title, description }) => (
+                <article
+                  key={title}
+                  style={{
+                    background: "#fff",
+                    border: "1px solid #e5ece2",
+                    borderRadius: "14px",
+                    padding: "30px 25px",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: "55px",
+                      height: "55px",
+                      background: "#edf7e8",
+                      color: green,
+                      borderRadius: "12px",
+                      display: "grid",
+                      placeItems: "center",
+                      marginBottom: "22px",
+                    }}
+                  >
+                    <Icon size={26} />
+                  </div>
+
+                  <h3
+                    style={{
+                      fontSize: "19px",
+                      margin: "0 0 12px",
+                    }}
+                  >
+                    {title}
+                  </h3>
+
+                  <p
+                    style={{
+                      color: muted,
+                      fontSize: "14px",
+                      lineHeight: 1.8,
+                      margin: 0,
+                    }}
+                  >
+                    {description}
+                  </p>
+                </article>
+              ))}
+            </div>
 
             <p
               style={{
-                maxWidth: "620px",
-                color: "#68716b",
-                fontSize: "14px",
-                lineHeight: 1.9,
-                marginBottom: "45px",
+                color: muted,
+                fontSize: "12px",
+                lineHeight: 1.7,
+                marginTop: "25px",
               }}
             >
-              Our business vision spans different disciplines. These are
-              areas where people may find opportunities to contribute as
-              our teams and projects evolve.
+              These are areas of potential career interest, not
+              confirmation of current vacancies.
             </p>
+          </div>
+        </section>
 
-            <div style={{ display: "grid", gap: "15px" }}>
-              {areas.map((item, index) => {
-                const Icon = item.icon;
+        {/* VALUES */}
+        <section style={{ padding: "90px 0" }}>
+          <div style={container}>
+            <div style={{ textAlign: "center", marginBottom: "45px" }}>
+              <div
+                style={{
+                  color: green,
+                  fontSize: "12px",
+                  fontWeight: 800,
+                  letterSpacing: "2px",
+                  marginBottom: "15px",
+                }}
+              >
+                WHAT WE VALUE
+              </div>
 
-                return (
-                  <article
-                    key={item.title}
+              <h2
+                style={{
+                  fontSize: "clamp(31px, 4vw, 45px)",
+                  letterSpacing: "-1.5px",
+                  margin: "0 0 15px",
+                }}
+              >
+                The mindset we appreciate.
+              </h2>
+
+              <p
+                style={{
+                  color: muted,
+                  fontSize: "14px",
+                  lineHeight: 1.8,
+                  maxWidth: "580px",
+                  margin: "0 auto",
+                }}
+              >
+                These principles represent the attitude we aim to
+                encourage as our brand develops.
+              </p>
+            </div>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns:
+                  "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+                gap: "18px",
+              }}
+            >
+              {[
+                {
+                  title: "Responsibility",
+                  text: "Taking ownership and giving attention to details.",
+                },
+                {
+                  title: "Teamwork",
+                  text: "Working together and respecting different perspectives.",
+                },
+                {
+                  title: "Learning",
+                  text: "Staying curious and continuously improving.",
+                },
+                {
+                  title: "Customer Focus",
+                  text: "Understanding the importance of customer needs.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  style={{
+                    border: "1px solid #e5ece2",
+                    borderRadius: "13px",
+                    padding: "25px",
+                  }}
+                >
+                  <div style={{ color: green, marginBottom: "18px" }}>
+                    <HeartHandshake size={29} />
+                  </div>
+
+                  <h3
                     style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "25px",
-                      padding: "27px",
-                      border: "1px solid #e8eee8",
-                      flexWrap: "wrap",
+                      fontSize: "18px",
+                      margin: "0 0 10px",
                     }}
                   >
-                    <div
-                      style={{
-                        width: "60px",
-                        height: "60px",
-                        display: "grid",
-                        placeItems: "center",
-                        background: "#eaf7df",
-                        color: darkGreen,
-                        flexShrink: 0,
-                      }}
-                    >
-                      <Icon size={27} />
-                    </div>
+                    {item.title}
+                  </h3>
 
-                    <div style={{ flex: 1, minWidth: "200px" }}>
-                      <span
-                        style={{
-                          color: "#168044",
-                          fontSize: "10px",
-                          fontWeight: 800,
-                        }}
-                      >
-                        AREA 0{index + 1}
-                      </span>
+                  <p
+                    style={{
+                      color: muted,
+                      fontSize: "14px",
+                      lineHeight: 1.8,
+                      margin: 0,
+                    }}
+                  >
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                      <h3
-                        style={{
-                          fontFamily: "Outfit, sans-serif",
-                          fontSize: "21px",
-                          margin: "5px 0",
-                        }}
-                      >
-                        {item.title}
-                      </h3>
+        {/* DEVELOPMENT */}
+        <section
+          style={{
+            background: green,
+            padding: "80px 0",
+            color: "#fff",
+          }}
+        >
+          <div
+            style={{
+              ...container,
+              display: "grid",
+              gridTemplateColumns:
+                "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
+              alignItems: "center",
+              gap: "45px",
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  color: lime,
+                  fontSize: "12px",
+                  fontWeight: 800,
+                  letterSpacing: "2px",
+                  marginBottom: "15px",
+                }}
+              >
+                LEARNING & DEVELOPMENT
+              </div>
 
-                      <p
-                        style={{
-                          color: "#68716b",
-                          fontSize: "13px",
-                          lineHeight: 1.7,
-                        }}
-                      >
-                        {item.description}
-                      </p>
-                    </div>
+              <h2
+                style={{
+                  fontSize: "clamp(31px, 4vw, 46px)",
+                  letterSpacing: "-1.6px",
+                  lineHeight: 1.15,
+                  margin: "0 0 18px",
+                }}
+              >
+                Build skills. Take responsibility. Keep growing.
+              </h2>
 
-                    <ArrowUpRight color="#168044" size={22} />
-                  </article>
-                );
-              })}
+              <p
+                style={{
+                  color: "rgba(255,255,255,.76)",
+                  fontSize: "15px",
+                  lineHeight: 1.9,
+                  margin: 0,
+                }}
+              >
+                We recognise the importance of learning, practical
+                experience and developing relevant skills across
+                business and food operations.
+              </p>
+            </div>
+
+            <div
+              style={{
+                background: "rgba(255,255,255,.08)",
+                border: "1px solid rgba(255,255,255,.18)",
+                borderRadius: "16px",
+                padding: "30px",
+              }}
+            >
+              <TrendingUp
+                size={42}
+                color={lime}
+                style={{ marginBottom: "20px" }}
+              />
+
+              <h3
+                style={{
+                  fontSize: "23px",
+                  margin: "0 0 12px",
+                }}
+              >
+                A learning mindset
+              </h3>
+
+              <p
+                style={{
+                  color: "rgba(255,255,255,.75)",
+                  fontSize: "14px",
+                  lineHeight: 1.8,
+                  margin: 0,
+                }}
+              >
+                We appreciate individuals who bring curiosity,
+                initiative and a willingness to improve.
+              </p>
             </div>
           </div>
         </section>
 
         {/* APPLICATION CTA */}
-        <section
-          style={{
-            padding: "95px 20px",
-            background: darkGreen,
-            color: "#fff",
-            textAlign: "center",
-          }}
-        >
-          <div style={{ ...container, maxWidth: "760px" }}>
-            <Users size={38} color={green} />
+        <section style={{ padding: "90px 0" }}>
+          <div
+            style={{
+              ...container,
+              background: "#f1f7ed",
+              borderRadius: "19px",
+              padding: "clamp(30px, 5vw, 60px)",
+              textAlign: "center",
+            }}
+          >
+            <div style={{ color: green, marginBottom: "18px" }}>
+              <BriefcaseBusiness size={42} />
+            </div>
 
             <h2
               style={{
-                fontFamily: "Outfit, sans-serif",
-                fontSize: "clamp(36px, 5vw, 56px)",
-                lineHeight: 1.15,
-                margin: "22px 0",
+                fontSize: "clamp(30px, 4vw, 43px)",
+                letterSpacing: "-1.5px",
+                margin: "0 0 15px",
               }}
             >
-              Your journey could
-              <br />
-              <span style={{ color: green }}>
-                start right here.
-              </span>
+              Interested in being part of our journey?
             </h2>
 
             <p
               style={{
-                color: "rgba(255,255,255,.75)",
-                fontSize: "14px",
-                lineHeight: 1.9,
+                color: muted,
+                fontSize: "15px",
+                lineHeight: 1.8,
+                maxWidth: "610px",
+                margin: "0 auto 28px",
               }}
             >
-              Interested in exploring opportunities with Clan Urban?
-              Introduce yourself and share your area of interest with our team.
+              Introduce yourself and tell us about your interests
+              and experience. Contact our team for career-related enquiries.
             </p>
 
             <a
               href="/contact?subject=Career%20Opportunity"
               style={{
+                background: green,
+                color: "#fff",
+                padding: "16px 24px",
+                borderRadius: "8px",
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "12px",
-                marginTop: "28px",
-                padding: "16px 25px",
-                background: green,
-                color: darkGreen,
+                gap: "10px",
                 textDecoration: "none",
+                fontSize: "14px",
                 fontWeight: 800,
-                fontSize: "13px",
               }}
             >
-              Get in Touch
-              <ArrowUpRight size={18} />
+              Contact Us <ArrowUpRight size={18} />
             </a>
           </div>
         </section>
+
       </main>
 
       <Footer />
