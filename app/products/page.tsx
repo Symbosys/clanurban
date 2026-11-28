@@ -44,7 +44,7 @@ const categories = [
     subtitle: "GOAT MEAT",
     description:
       "Mutton is a popular choice for traditional meals and special occasions. Discover the different mutton cuts and cooking possibilities.",
-    image: "/images/mutton.jpg",
+    image: "/images/clan-urban-fresh-mutton.jpg",
     Icon: Beef,
     items: ["Mutton Curry Cuts", "Boneless Mutton", "Mutton Chops", "Mutton Keema"],
   },
@@ -54,7 +54,7 @@ const categories = [
     subtitle: "FISH",
     description:
       "Fish brings variety to non-vegetarian meals. Explore our fish category and learn about the varieties suited to different preparations.",
-    image: "/images/fish.jpg",
+    image: "/images/clan-urban-fresh-fish.jpg",
     Icon: Fish,
     items: ["Freshwater Fish", "Rohu", "Katla", "Other Fish Varieties"],
   },
