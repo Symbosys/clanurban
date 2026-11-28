@@ -34,7 +34,7 @@ const categories = [
     subtitle: "POULTRY",
     description:
       "Chicken is a versatile part of everyday cooking. Explore our chicken category and discover options suited to different recipes and meal preferences.",
-    image: "/images/chicken.jpg",
+    image: "/images/clan-urban-fresh-chicken.jpg",
     Icon: Drumstick,
     items: ["Whole Chicken", "Chicken Curry Cuts", "Boneless Chicken", "Chicken Breast"],
   },

@@ -22,26 +22,28 @@ const container = {
   margin: "0 auto",
 };
 
+
 const products = [
   {
     name: "Fresh Chicken",
     description: "Explore fresh chicken and different cuts for everyday meals.",
-    image: "/images/chicken.jpg",
+    image: "/images/clan-urban-fresh-chicken.jpg",
     Icon: Drumstick,
   },
   {
     name: "Fresh Mutton",
     description: "Discover mutton products for traditional and special recipes.",
-    image: "/images/mutton.jpg",
+    image: "/images/clan-urban-fresh-mutton.jpg",
     Icon: Beef,
   },
   {
     name: "Fresh Fish",
     description: "Explore fish varieties for a range of delicious dishes.",
-    image: "/images/fish.jpg",
+    image: "/images/clan-urban-fresh-fish.jpg",
     Icon: Fish,
   },
 ];
+
 
 export default function Home() {
   return (
