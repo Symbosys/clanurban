@@ -56,7 +56,7 @@ jobs:
           git pull --ff-only origin main
 
           echo "Fixing Next.js build directory ownership..."
-          sudo -n /usr/bin/chown -R deploy:deploy /var/www/clanurban/.next
+          sudo -n /usr/local/sbin/clanurban-fix-build-perms
 
           echo "Installing dependencies..."
           npm ci
@@ -65,7 +65,7 @@ jobs:
           npm run build
 
           echo "Restarting Clan Urban..."
-          sudo -n /usr/bin/pm2 restart clanurban --update-env
+          sudo -n /usr/local/sbin/clanurban-restart
 
           echo "Clan Urban deployment completed successfully."
 
