@@ -1,74 +1,93 @@
-
+import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ContactForm from "./ContactForm";
 import {
-  ArrowUpRight,
+  ArrowRight,
   Mail,
   Phone,
   MapPin,
-  MessageCircle,
   Clock,
-  Drumstick,
-  Fish,
-  Building2,
+  MessageCircle,
+  Handshake,
+  BriefcaseBusiness,
   HelpCircle,
 } from "lucide-react";
 
 export const metadata = {
   title: "Contact Us | Clan Urban Private Limited",
   description:
-    "Contact Clan Urban Private Limited for information about fresh chicken, mutton, fish, seafood and our fresh meat brand.",
+    "Contact Clan Urban Private Limited for information about fresh chicken, mutton, fish, seafood, partnerships, or careers.",
   keywords: [
     "Contact Clan Urban",
     "Clan Urban contact details",
     "fresh meat enquiries",
-    "chicken and mutton information",
-    "fish and seafood enquiries",
+    "Clan Fresh",
+    "Tanggy",
   ],
   openGraph: {
     title: "Contact Us | Clan Urban",
     description:
-      "Get in touch with Clan Urban for information about our fresh meat and non-vegetarian food categories.",
+      "Get in touch with Clan Urban Private Limited for product, partnership, or career enquiries.",
     type: "website",
   },
 };
 
-const green = "#0b4b2b";
-const lime = "#8bdc35";
-const dark = "#14231a";
-const muted = "#66736a";
-
-const container = {
-  width: "min(1180px, calc(100% - 48px))",
-  margin: "0 auto",
-};
-
-// Add verified business contact details here before publishing.
-const CONTACT_EMAIL = "";
-const CONTACT_PHONE = "";
-const BUSINESS_ADDRESS = "";
-
-const contactItems = [
+const contactDetails = [
   {
     Icon: Mail,
-    title: "Email Enquiries",
-    description: "For general questions and product-related information.",
-    value: CONTACT_EMAIL || "Official email to be added",
-    href: CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : null,
+    label: "Email Enquiries",
+    value: "info@clanurban.com",
+    sub: "For general questions and brand enquiries",
+    href: "mailto:info@clanurban.com",
   },
   {
     Icon: Phone,
-    title: "Phone Enquiries",
-    description: "For direct communication with the Clan Urban team.",
-    value: CONTACT_PHONE || "Official phone number to be added",
-    href: CONTACT_PHONE ? `tel:${CONTACT_PHONE.replace(/\s/g, "")}` : null,
+    label: "Phone Support",
+    value: "+91 XXXXX XXXXX",
+    sub: "Direct communication with the Clan Urban team",
+    href: "tel:+910000000000",
   },
   {
     Icon: MapPin,
-    title: "Business Location",
-    description: "Find information about our business location.",
-    value: BUSINESS_ADDRESS || "Business address to be added",
+    label: "Business Location",
+    value: "India",
+    sub: "Clan Urban Private Limited",
     href: null,
+  },
+  {
+    Icon: Clock,
+    label: "Support Hours",
+    value: "Mon – Sun, 9:00 AM – 8:00 PM",
+    sub: "Responsive customer & partner assistance",
+    href: null,
+  },
+];
+
+const enquiryCards = [
+  {
+    Icon: HelpCircle,
+    title: "Product & Brand Info",
+    description:
+      "Questions about Clan Fresh™, Tanggy™, or our product categories and quality standards.",
+    cta: "Explore Products",
+    href: "/products",
+  },
+  {
+    Icon: Handshake,
+    title: "Partner With Us",
+    description:
+      "Suppliers, local kitchens, and delivery partners looking to collaborate with Clan Urban.",
+    cta: "Partnership Tracks",
+    href: "/partner",
+  },
+  {
+    Icon: BriefcaseBusiness,
+    title: "Careers & Talent",
+    description:
+      "Interested in joining our operations, quality, marketing, or technology teams.",
+    cta: "View Career Areas",
+    href: "/careers",
   },
 ];
 
@@ -77,446 +96,124 @@ export default function ContactPage() {
     <>
       <Navbar />
 
-      <main style={{ background: "#fff", color: dark }}>
-
-        {/* HERO */}
-        <section
-          style={{
-            background: green,
-            color: "#fff",
-            padding: "105px 0 100px",
-            position: "relative",
-            overflow: "hidden",
-          }}
-        >
+      <main className="bg-white text-cu-ink">
+        {/* 1. HERO SECTION */}
+        <section className="relative overflow-hidden bg-cu-forest-dark py-16 text-white lg:py-20">
           <div
-            style={{
-              position: "absolute",
-              width: "430px",
-              height: "430px",
-              borderRadius: "50%",
-              background: "rgba(139,220,53,.12)",
-              filter: "blur(85px)",
-              right: "-100px",
-              top: "-130px",
-            }}
+            className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-cu-lime/15 blur-3xl"
+            aria-hidden="true"
           />
 
-          <div style={{ ...container, position: "relative" }}>
-            <div
-              style={{
-                color: lime,
-                fontSize: "12px",
-                fontWeight: 800,
-                letterSpacing: "3px",
-                marginBottom: "20px",
-              }}
-            >
-              CONTACT CLAN URBAN
+          <div className="relative z-[2] mx-auto max-w-[1240px] px-5">
+            <div className="max-w-[680px]">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cu-lime/30 bg-white/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[2px] text-cu-lime">
+                <MessageCircle size={13} />
+                CONTACT US
+              </div>
+
+              <h1 className="mb-5 font-[var(--font-heading)] text-[38px] font-extrabold leading-[1.08] tracking-[-1.5px] sm:text-[52px] lg:text-[60px]">
+                We Are Here to Help.{" "}
+                <span className="text-cu-lime">Get in Touch.</span>
+              </h1>
+
+              <p className="max-w-[560px] text-[17px] leading-[1.65] text-white/85">
+                Whether you have a question about our food brands, want to
+                partner with us, or are exploring career opportunities, our team
+                is ready to connect.
+              </p>
             </div>
-
-            <h1
-              style={{
-                fontSize: "clamp(42px, 7vw, 74px)",
-                lineHeight: 1.08,
-                letterSpacing: "-3px",
-                maxWidth: "850px",
-                margin: "0 0 25px",
-              }}
-            >
-              We'd love to
-              <br />
-              hear <span style={{ color: lime }}>from you.</span>
-            </h1>
-
-            <p
-              style={{
-                color: "rgba(255,255,255,.78)",
-                fontSize: "17px",
-                lineHeight: 1.9,
-                maxWidth: "620px",
-                margin: 0,
-              }}
-            >
-              Have questions about Clan Urban, our fresh meat product
-              categories or our brand? Connect with us and learn more.
-            </p>
           </div>
         </section>
 
-        {/* INTRO */}
-        <section style={{ padding: "85px 0 60px" }}>
-          <div
-            style={{
-              ...container,
-              maxWidth: "850px",
-              textAlign: "center",
-            }}
-          >
-            <div
-              style={{
-                color: green,
-                fontSize: "12px",
-                fontWeight: 800,
-                letterSpacing: "2px",
-                marginBottom: "15px",
-              }}
-            >
-              GET IN TOUCH
-            </div>
-
-            <h2
-              style={{
-                fontSize: "clamp(31px, 4vw, 45px)",
-                lineHeight: 1.2,
-                letterSpacing: "-1.5px",
-                margin: "0 0 17px",
-              }}
-            >
-              Let's make the connection.
-            </h2>
-
-            <p
-              style={{
-                color: muted,
-                fontSize: "15px",
-                lineHeight: 1.9,
-                margin: 0,
-              }}
-            >
-              Clan Urban Private Limited focuses on fresh meat and
-              non-vegetarian food, including chicken, mutton, fish and
-              seafood. We welcome customers who want to learn more
-              about our brand and products.
-            </p>
-          </div>
-        </section>
-
-        {/* CONTACT DETAILS */}
-        <section style={{ padding: "30px 0 95px" }}>
-          <div
-            style={{
-              ...container,
-              display: "grid",
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
-              gap: "20px",
-            }}
-          >
-            {contactItems.map(({ Icon, title, description, value, href }) => (
-              <article
-                key={title}
-                style={{
-                  border: "1px solid #e5ece2",
-                  borderRadius: "15px",
-                  padding: "30px",
-                  background: "#fff",
-                }}
-              >
-                <div
-                  style={{
-                    width: "55px",
-                    height: "55px",
-                    display: "grid",
-                    placeItems: "center",
-                    background: "#edf7e8",
-                    color: green,
-                    borderRadius: "12px",
-                    marginBottom: "23px",
-                  }}
-                >
-                  <Icon size={26} />
+        {/* 2. CONTACT DETAILS + FORM */}
+        <section className="bg-cu-surface py-16">
+          <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-8 px-5 lg:grid-cols-[0.9fr_1.1fr]">
+            {/* Left Info Cards */}
+            <div className="flex flex-col gap-4">
+              <div className="mb-2">
+                <div className="mb-2 inline-flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[1.8px] text-cu-forest-mid before:h-[2px] before:w-7 before:bg-cu-lime before:content-['']">
+                  DIRECT CHANNELS
                 </div>
+                <h2 className="font-[var(--font-heading)] text-[28px] font-extrabold leading-tight text-cu-ink">
+                  Reach the Clan Urban Team
+                </h2>
+              </div>
 
-                <h3
-                  style={{
-                    fontSize: "20px",
-                    margin: "0 0 10px",
-                  }}
-                >
-                  {title}
-                </h3>
+              {contactDetails.map(({ Icon, label, value, sub, href }) => {
+                const content = (
+                  <div className="flex items-start gap-4 rounded-2xl border border-cu-border bg-white p-5 shadow-[0_6px_18px_rgba(5,51,32,0.04)] transition-colors hover:border-cu-lime">
+                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cu-lime-soft text-cu-forest">
+                      <Icon size={20} />
+                    </div>
+                    <div>
+                      <span className="block text-[11px] font-extrabold uppercase tracking-wider text-cu-muted">
+                        {label}
+                      </span>
+                      <strong className="mt-0.5 block font-[var(--font-heading)] text-base font-extrabold text-cu-ink">
+                        {value}
+                      </strong>
+                      <span className="mt-0.5 block text-xs text-cu-muted">
+                        {sub}
+                      </span>
+                    </div>
+                  </div>
+                );
 
-                <p
-                  style={{
-                    color: muted,
-                    fontSize: "14px",
-                    lineHeight: 1.8,
-                    margin: "0 0 17px",
-                  }}
-                >
-                  {description}
-                </p>
-
-                {href ? (
-                  <a
-                    href={href}
-                    style={{
-                      color: green,
-                      fontWeight: 800,
-                      fontSize: "14px",
-                      textDecoration: "none",
-                      overflowWrap: "anywhere",
-                    }}
-                  >
-                    {value}
+                return href ? (
+                  <a key={label} href={href}>
+                    {content}
                   </a>
                 ) : (
-                  <span
-                    style={{
-                      color: green,
-                      fontSize: "14px",
-                      fontWeight: 700,
-                    }}
-                  >
-                    {value}
-                  </span>
-                )}
-              </article>
-            ))}
+                  <div key={label}>{content}</div>
+                );
+              })}
+            </div>
+
+            {/* Right Interactive Form */}
+            <ContactForm />
           </div>
         </section>
 
-        {/* ENQUIRY AREAS */}
-        <section
-          style={{
-            background: "#f5f8f3",
-            padding: "85px 0",
-          }}
-        >
-          <div style={container}>
-            <div style={{ textAlign: "center", marginBottom: "45px" }}>
-              <div
-                style={{
-                  color: green,
-                  fontSize: "12px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                  marginBottom: "15px",
-                }}
-              >
-                HOW CAN WE HELP?
+        {/* 3. ENQUIRY AREAS */}
+        <section className="bg-white py-16">
+          <div className="mx-auto max-w-[1240px] px-5">
+            <div className="mb-10 text-center">
+              <div className="mb-2.5 flex items-center justify-center gap-3.5 text-xs font-extrabold uppercase tracking-[2px] text-cu-forest-mid before:h-[1.5px] before:w-14 before:bg-cu-lime-border before:content-[''] after:h-[1.5px] after:w-14 after:bg-cu-lime-border after:content-['']">
+                HOW CAN WE HELP
               </div>
-
-              <h2
-                style={{
-                  fontSize: "clamp(31px, 4vw, 45px)",
-                  letterSpacing: "-1.5px",
-                  margin: "0 0 14px",
-                }}
-              >
-                What would you like to know?
+              <h2 className="font-[var(--font-heading)] text-[28px] font-extrabold tracking-[-0.8px] text-cu-ink sm:text-[36px]">
+                Explore Dedicated Channels
               </h2>
-
-              <p
-                style={{
-                  color: muted,
-                  fontSize: "14px",
-                  lineHeight: 1.8,
-                  maxWidth: "600px",
-                  margin: "0 auto",
-                }}
-              >
-                Explore the different areas where you can find
-                information about Clan Urban.
-              </p>
             </div>
 
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns:
-                  "repeat(auto-fit, minmax(min(100%, 230px), 1fr))",
-                gap: "20px",
-              }}
-            >
-              {[
-                {
-                  Icon: Drumstick,
-                  title: "Product Information",
-                  description:
-                    "Learn about chicken, mutton and our other non-vegetarian food categories.",
-                  href: "/products",
-                  link: "Explore Products",
-                },
-                {
-                  Icon: Fish,
-                  title: "Fish & Seafood",
-                  description:
-                    "Explore our fish and seafood categories and related product information.",
-                  href: "/products",
-                  link: "View Categories",
-                },
-                {
-                  Icon: HelpCircle,
-                  title: "Brand Information",
-                  description:
-                    "Understand our company, purpose and approach to the fresh meat category.",
-                  href: "/about",
-                  link: "About Clan Urban",
-                },
-                {
-                  Icon: MessageCircle,
-                  title: "General Enquiries",
-                  description:
-                    "Reach out to our team through our verified business contact channels.",
-                  href: CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : null,
-                  link: CONTACT_EMAIL ? "Email Us" : "Contact details coming soon",
-                },
-              ].map(({ Icon, title, description, href, link }) => (
-                <article
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {enquiryCards.map(({ Icon, title, description, cta, href }) => (
+                <div
                   key={title}
-                  style={{
-                    background: "#fff",
-                    border: "1px solid #e5ece2",
-                    borderRadius: "14px",
-                    padding: "27px",
-                  }}
+                  className="flex flex-col justify-between rounded-[18px] border border-cu-border bg-cu-surface p-7 transition-all hover:-translate-y-0.5 hover:border-cu-lime hover:bg-white hover:shadow-lg"
                 >
-                  <div style={{ color: green, marginBottom: "20px" }}>
-                    <Icon size={30} />
+                  <div>
+                    <div className="mb-4 grid h-12 w-12 place-items-center rounded-xl bg-cu-lime-soft text-cu-forest">
+                      <Icon size={22} />
+                    </div>
+                    <h3 className="mb-2 font-[var(--font-heading)] text-xl font-extrabold text-cu-ink">
+                      {title}
+                    </h3>
+                    <p className="mb-6 text-sm leading-relaxed text-cu-muted">
+                      {description}
+                    </p>
                   </div>
 
-                  <h3
-                    style={{
-                      fontSize: "19px",
-                      margin: "0 0 11px",
-                    }}
+                  <Link
+                    href={href}
+                    className="inline-flex items-center gap-2 text-sm font-bold text-cu-forest hover:text-cu-forest-dark"
                   >
-                    {title}
-                  </h3>
-
-                  <p
-                    style={{
-                      color: muted,
-                      fontSize: "14px",
-                      lineHeight: 1.8,
-                      margin: "0 0 20px",
-                    }}
-                  >
-                    {description}
-                  </p>
-
-                  {href ? (
-                    <a
-                      href={href}
-                      style={{
-                        color: green,
-                        textDecoration: "none",
-                        fontWeight: 800,
-                        fontSize: "13px",
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "8px",
-                      }}
-                    >
-                      {link} <ArrowUpRight size={15} />
-                    </a>
-                  ) : (
-                    <span
-                      style={{
-                        color: green,
-                        fontSize: "13px",
-                        fontWeight: 700,
-                      }}
-                    >
-                      {link}
-                    </span>
-                  )}
-                </article>
+                    {cta}
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* BRAND CTA */}
-        <section style={{ padding: "85px 0" }}>
-          <div
-            style={{
-              ...container,
-              background: green,
-              color: "#fff",
-              padding: "clamp(30px, 5vw, 55px)",
-              borderRadius: "18px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              flexWrap: "wrap",
-              gap: "25px",
-            }}
-          >
-            <div style={{ maxWidth: "650px" }}>
-              <div
-                style={{
-                  color: lime,
-                  fontWeight: 800,
-                  fontSize: "12px",
-                  letterSpacing: "2px",
-                  marginBottom: "14px",
-                }}
-              >
-                DISCOVER CLAN URBAN
-              </div>
-
-              <h2
-                style={{
-                  fontSize: "clamp(30px, 4vw, 43px)",
-                  lineHeight: 1.2,
-                  letterSpacing: "-1.5px",
-                  margin: "0 0 13px",
-                }}
-              >
-                Fresh food. A fresh perspective.
-              </h2>
-
-              <p
-                style={{
-                  color: "rgba(255,255,255,.76)",
-                  fontSize: "14px",
-                  lineHeight: 1.8,
-                  margin: 0,
-                }}
-              >
-                Discover our brand and explore the food categories
-                that define Clan Urban.
-              </p>
-            </div>
-
-            <a
-              href="/products"
-              style={{
-                background: lime,
-                color: dark,
-                padding: "16px 23px",
-                borderRadius: "8px",
-                textDecoration: "none",
-                fontSize: "14px",
-                fontWeight: 800,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "10px",
-              }}
-            >
-              Explore Products <ArrowUpRight size={17} />
-            </a>
-          </div>
-        </section>
-
-        {/* FOOTNOTE */}
-        <section style={{ padding: "0 0 45px" }}>
-          <div
-            style={{
-              ...container,
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              color: muted,
-              fontSize: "12px",
-            }}
-          >
-            <Clock size={15} />
-            Official business contact information will be updated
-            on this page.
           </div>
         </section>
       </main>

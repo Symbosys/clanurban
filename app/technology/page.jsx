@@ -1,8 +1,9 @@
-
+import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import {
-  ArrowUpRight,
+  ArrowRight,
+  ChevronDown,
   ShoppingCart,
   Network,
   BarChart3,
@@ -13,23 +14,26 @@ import {
   ShieldCheck,
   Code2,
   Cpu,
-  Globe,
+  Store,
+  Bike,
+  Layers,
+  CheckCircle2,
 } from "lucide-react";
 
 export const metadata = {
   title: "Technology | Clan Urban Private Limited",
   description:
-    "Explore Clan Urban's technology vision across digital food commerce, connected operations and consumer experiences.",
+    "Explore Clan Urban's technology vision across digital food commerce, connected operations, and consumer experiences.",
 };
 
-const green = "#76df20";
-const darkGreen = "#064b2c";
-const dark = "#101c16";
-
-const container = {
-  width: "min(1180px, calc(100% - 48px))",
-  margin: "0 auto",
-};
+const platformModules = [
+  { label: "Customer Apps", sub: "Seamless iOS & Android ordering", Icon: Smartphone },
+  { label: "Vendor Portal", sub: "Real-time inventory & order sync", Icon: Store },
+  { label: "Delivery Management", sub: "Route-optimized dispatch", Icon: Bike },
+  { label: "Admin Dashboard", sub: "Live operational visibility", Icon: BarChart3 },
+  { label: "Scalable Cloud", sub: "High-availability infrastructure", Icon: Cloud },
+  { label: "Secure Payments", sub: "Encrypted & reliable checkout", Icon: ShieldCheck },
+];
 
 const capabilities = [
   {
@@ -37,7 +41,7 @@ const capabilities = [
     number: "01",
     title: "Digital Food Commerce",
     description:
-      "Exploring digital platforms that simplify food discovery, product experiences and consumer interactions.",
+      "Building intuitive digital storefronts that simplify product discovery, cut selection, and everyday ordering.",
     tags: ["Digital Platforms", "Food Commerce", "Customer Experience"],
   },
   {
@@ -45,7 +49,7 @@ const capabilities = [
     number: "02",
     title: "Connected Operations",
     description:
-      "Building technology-led approaches to connect business workflows, operational processes and information.",
+      "Unifying sourcing hubs, cold-chain workflows, local kitchens, and last-mile delivery on a single operational backbone.",
     tags: ["Integration", "Automation", "Operations"],
   },
   {
@@ -53,16 +57,16 @@ const capabilities = [
     number: "03",
     title: "Data-Driven Decisions",
     description:
-      "Using data and insights to understand consumer behaviour, evaluate performance and support better decisions.",
-    tags: ["Analytics", "Insights", "Reporting"],
+      "Using real-time demand analytics and inventory insights to minimize waste, improve freshness, and optimize fulfillment.",
+    tags: ["Analytics", "Insights", "Forecasting"],
   },
   {
     icon: Smartphone,
     number: "04",
     title: "Technology-Led Experiences",
     description:
-      "Exploring digital experiences that make interactions between consumers, brands and businesses more convenient.",
-    tags: ["Mobile Experiences", "Digital Products", "Innovation"],
+      "Designing fast, responsive mobile and web experiences that connect consumers with Clan Fresh and Tanggy effortlessly.",
+    tags: ["Mobile First", "Digital Products", "Innovation"],
   },
 ];
 
@@ -70,33 +74,39 @@ const technologyStack = [
   {
     icon: Cloud,
     title: "Cloud Infrastructure",
-    description: "Scalable infrastructure and cloud-based solutions.",
+    description: "Resilient, auto-scaling cloud architecture built for peak mealtime traffic.",
   },
   {
     icon: Database,
     title: "Data Systems",
-    description: "Structured data and connected information systems.",
+    description: "Structured, real-time data pipelines connecting orders, stock, and logistics.",
   },
   {
     icon: Workflow,
-    title: "Automation",
-    description: "Smarter workflows and operational efficiency.",
+    title: "Workflow Automation",
+    description: "Automated order routing, partner notifications, and dispatch coordination.",
   },
   {
     icon: ShieldCheck,
-    title: "Security",
-    description: "Responsible approaches to digital security.",
+    title: "Security & Trust",
+    description: "End-to-end encryption, role-based access, and reliable transaction integrity.",
   },
   {
     icon: Code2,
-    title: "Software Engineering",
-    description: "Building and improving digital applications.",
+    title: "Modern Engineering",
+    description: "Clean, modular web and mobile architectures engineered for speed and reliability.",
   },
   {
     icon: Cpu,
-    title: "Emerging Technology",
-    description: "Exploring new technologies and possibilities.",
+    title: "Emerging Tech",
+    description: "Exploring smart demand forecasting and AI-assisted operational efficiency.",
   },
+];
+
+const engineeringPrinciples = [
+  "Built for sub-30-minute express fulfillment workflows",
+  "Unified architecture powering both Clan Fresh™ and Tanggy™",
+  "Designed for transparency from sourcing to doorstep delivery",
 ];
 
 export default function TechnologyPage() {
@@ -104,685 +114,250 @@ export default function TechnologyPage() {
     <>
       <Navbar />
 
-      <main
-        style={{
-          background: "#fff",
-          color: "#151a16",
-          fontFamily: "DM Sans, sans-serif",
-          overflow: "hidden",
-        }}
-      >
-        {/* HERO */}
-        <section
-          style={{
-            position: "relative",
-            minHeight: "620px",
-            display: "flex",
-            alignItems: "center",
-            color: "#fff",
-            background:
-              "linear-gradient(110deg, #032b1c 0%, #064b2c 65%, #0b3927 100%)",
-          }}
-        >
+      <main className="bg-white text-cu-ink">
+        {/* 1. HERO SECTION */}
+        <section className="relative overflow-hidden bg-cu-forest-dark py-16 text-white lg:py-20">
           <div
-            style={{
-              position: "absolute",
-              width: "500px",
-              height: "500px",
-              borderRadius: "50%",
-              border: "1px solid rgba(118,223,32,.13)",
-              right: "-100px",
-              top: "-120px",
-            }}
+            className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-cu-lime/15 blur-3xl"
+            aria-hidden="true"
           />
 
-          <div
-            style={{
-              position: "absolute",
-              width: "360px",
-              height: "360px",
-              borderRadius: "50%",
-              border: "1px solid rgba(118,223,32,.16)",
-              right: "-30px",
-              top: "-50px",
-            }}
-          />
-
-          <div style={container}>
-            <div style={{ maxWidth: "800px", padding: "110px 0" }}>
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  color: green,
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                <span
-                  style={{
-                    width: "25px",
-                    height: "2px",
-                    background: green,
-                  }}
-                />
-                TECHNOLOGY & INNOVATION
-              </span>
-
-              <h1
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(45px, 7vw, 83px)",
-                  lineHeight: 1.05,
-                  letterSpacing: "-3px",
-                  margin: "25px 0",
-                }}
-              >
-                Technology That
-                <br />
-                <span style={{ color: green }}>
-                  Moves Business Forward.
-                </span>
-              </h1>
-
-              <p
-                style={{
-                  maxWidth: "620px",
-                  color: "rgba(255,255,255,.75)",
-                  fontSize: "15px",
-                  lineHeight: 1.9,
-                }}
-              >
-                We believe technology can create better connections between
-                consumers, food brands and business operations. Our focus is
-                on exploring digital solutions that make everyday experiences
-                simpler and smarter.
-              </p>
-
-              <a
-                href="#capabilities"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "12px",
-                  marginTop: "30px",
-                  padding: "16px 24px",
-                  background: green,
-                  color: darkGreen,
-                  textDecoration: "none",
-                  fontSize: "13px",
-                  fontWeight: 800,
-                }}
-              >
-                Explore Our Capabilities
-                <ArrowUpRight size={18} />
-              </a>
-            </div>
-          </div>
-
-          <div
-            style={{
-              position: "absolute",
-              bottom: "30px",
-              right: "max(24px, calc((100% - 1180px) / 2))",
-              color: "rgba(255,255,255,.6)",
-              fontSize: "10px",
-              letterSpacing: "2px",
-            }}
-          >
-            INNOVATION · CONNECTION · GROWTH
-          </div>
-        </section>
-
-        {/* INTRODUCTION */}
-        <section style={{ padding: "105px 0" }}>
-          <div
-            style={{
-              ...container,
-              display: "grid",
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(100%, 350px), 1fr))",
-              gap: "65px",
-              alignItems: "center",
-            }}
-          >
+          <div className="relative z-[2] mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-5 lg:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <span
-                style={{
-                  color: "#168044",
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                OUR TECHNOLOGY VISION
-              </span>
-
-              <h2
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(36px, 5vw, 53px)",
-                  lineHeight: 1.15,
-                  letterSpacing: "-2px",
-                  margin: "20px 0",
-                }}
-              >
-                Connecting ideas
-                <br />
-                <span style={{ color: "#168044" }}>
-                  with technology.
-                </span>
-              </h2>
-
-              <p
-                style={{
-                  color: "#68716b",
-                  fontSize: "14px",
-                  lineHeight: 1.9,
-                }}
-              >
-                At Clan Urban, technology is an important part of our long-term
-                business vision. We explore how digital platforms, software,
-                automation and data can support better consumer experiences
-                and more connected business processes.
-              </p>
-
-              <p
-                style={{
-                  color: "#68716b",
-                  fontSize: "14px",
-                  lineHeight: 1.9,
-                  marginTop: "15px",
-                }}
-              >
-                Our approach is to identify meaningful problems, understand
-                business requirements and explore practical technology-led
-                solutions.
-              </p>
-            </div>
-
-            <div
-              style={{
-                position: "relative",
-                minHeight: "390px",
-                padding: "30px",
-                background: "#f2f7ef",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <div
-                style={{
-                  width: "230px",
-                  height: "230px",
-                  borderRadius: "50%",
-                  background: darkGreen,
-                  color: green,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "15px",
-                  boxShadow: "0 20px 60px rgba(6,75,44,.18)",
-                }}
-              >
-                <Globe size={55} />
-                <strong
-                  style={{
-                    fontFamily: "Outfit, sans-serif",
-                    fontSize: "20px",
-                  }}
-                >
-                  CLAN URBAN
-                </strong>
-                <span style={{ fontSize: "10px", letterSpacing: "2px" }}>
-                  DIGITAL VISION
-                </span>
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cu-lime/30 bg-white/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[2px] text-cu-lime">
+                <Layers size={13} />
+                OUR TECHNOLOGY
               </div>
 
-             
-{[
-  { top: "12%", left: "12%", Icon: Cloud },
-  { top: "12%", right: "12%", Icon: Database },
-  { bottom: "12%", left: "12%", Icon: Workflow },
-  { bottom: "12%", right: "12%", Icon: Smartphone },
-].map(({ Icon, ...position }, index) => (
-  <div
-    key={index}
-    style={{
-      position: "absolute",
-      ...position,
-      width: "60px",
-      height: "60px",
-      display: "grid",
-      placeItems: "center",
-      background: "#fff",
-      color: darkGreen,
-      boxShadow: "0 8px 25px rgba(0,0,0,.06)",
-    }}
-  >
-    <Icon size={25} />
-  </div>
-))}
+              <h1 className="mb-5 font-[var(--font-heading)] text-[38px] font-extrabold leading-[1.08] tracking-[-1.5px] sm:text-[52px] lg:text-[58px]">
+                Technology at the{" "}
+                <span className="text-cu-lime">Core of Everything.</span>
+              </h1>
 
-            </div>
-          </div>
-        </section>
-
-        {/* CAPABILITIES */}
-        <section
-          id="capabilities"
-          style={{
-            padding: "100px 0",
-            background: "#f4f8f2",
-          }}
-        >
-          <div style={container}>
-            <div
-              style={{
-                textAlign: "center",
-                maxWidth: "700px",
-                margin: "0 auto 55px",
-              }}
-            >
-              <span
-                style={{
-                  color: "#168044",
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                WHAT WE EXPLORE
-              </span>
-
-              <h2
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(36px, 5vw, 54px)",
-                  lineHeight: 1.15,
-                  margin: "20px 0",
-                }}
-              >
-                Our technology
-                <br />
-                <span style={{ color: "#168044" }}>capabilities.</span>
-              </h2>
-
-              <p
-                style={{
-                  color: "#68716b",
-                  fontSize: "14px",
-                  lineHeight: 1.9,
-                }}
-              >
-                Four areas that represent how we think about technology
-                and its role in building better food and business experiences.
+              <p className="mb-8 max-w-[540px] text-[17px] leading-[1.65] text-white/85">
+                Smart digital platforms engineered for seamless ordering,
+                connected cold-chain operations, and better everyday food
+                experiences across India.
               </p>
-            </div>
 
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns:
-                  "repeat(auto-fit, minmax(260px, 1fr))",
-                gap: "20px",
-              }}
-            >
-              {capabilities.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <article
-                    key={item.number}
-                    style={{
-                      padding: "32px",
-                      background: "#fff",
-                      border: "1px solid #e7eee5",
-                      minHeight: "310px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: "55px",
-                          height: "55px",
-                          display: "grid",
-                          placeItems: "center",
-                          background: "#eaf7df",
-                          color: darkGreen,
-                        }}
-                      >
-                        <Icon size={25} />
-                      </div>
-
-                      <span
-                        style={{
-                          color: "#cbd6ca",
-                          fontFamily: "Outfit, sans-serif",
-                          fontSize: "28px",
-                          fontWeight: 800,
-                        }}
-                      >
-                        {item.number}
-                      </span>
-                    </div>
-
-                    <h3
-                      style={{
-                        fontFamily: "Outfit, sans-serif",
-                        fontSize: "23px",
-                        margin: "28px 0 12px",
-                      }}
-                    >
-                      {item.title}
-                    </h3>
-
-                    <p
-                      style={{
-                        color: "#68716b",
-                        fontSize: "13px",
-                        lineHeight: 1.8,
-                      }}
-                    >
-                      {item.description}
-                    </p>
-
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: "7px",
-                        marginTop: "20px",
-                      }}
-                    >
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          style={{
-                            padding: "6px 9px",
-                            background: "#f2f6f0",
-                            color: "#42634a",
-                            fontSize: "10px",
-                            fontWeight: 700,
-                          }}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* TECHNOLOGY AREAS */}
-        <section style={{ padding: "105px 0" }}>
-          <div style={container}>
-            <div style={{ marginBottom: "50px" }}>
-              <span
-                style={{
-                  color: "#168044",
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                OUR DIGITAL FOUNDATION
-              </span>
-
-              <h2
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(36px, 5vw, 52px)",
-                  lineHeight: 1.15,
-                  margin: "20px 0",
-                }}
-              >
-                Technology with
-                <br />
-                <span style={{ color: "#168044" }}>a clear purpose.</span>
-              </h2>
-
-              <p
-                style={{
-                  maxWidth: "620px",
-                  color: "#68716b",
-                  fontSize: "14px",
-                  lineHeight: 1.9,
-                }}
-              >
-                We explore technology across multiple areas to support
-                digital experiences, business operations and future growth.
-              </p>
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns:
-                  "repeat(auto-fit, minmax(260px, 1fr))",
-                borderTop: "1px solid #e8eee8",
-                borderLeft: "1px solid #e8eee8",
-              }}
-            >
-              {technologyStack.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <article
-                    key={item.title}
-                    style={{
-                      padding: "28px",
-                      minHeight: "175px",
-                      borderRight: "1px solid #e8eee8",
-                      borderBottom: "1px solid #e8eee8",
-                    }}
-                  >
-                    <Icon size={25} color="#168044" />
-
-                    <h3
-                      style={{
-                        fontFamily: "Outfit, sans-serif",
-                        fontSize: "19px",
-                        margin: "18px 0 8px",
-                      }}
-                    >
-                      {item.title}
-                    </h3>
-
-                    <p
-                      style={{
-                        color: "#68716b",
-                        fontSize: "12px",
-                        lineHeight: 1.8,
-                      }}
-                    >
-                      {item.description}
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* OUR APPROACH */}
-        <section
-          style={{
-            padding: "95px 0",
-            background: dark,
-            color: "#fff",
-          }}
-        >
-          <div
-            style={{
-              ...container,
-              display: "grid",
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "55px",
-              alignItems: "center",
-            }}
-          >
-            <div>
-              <span
-                style={{
-                  color: green,
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                HOW WE THINK
-              </span>
-
-              <h2
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(36px, 5vw, 52px)",
-                  lineHeight: 1.15,
-                  margin: "20px 0",
-                }}
-              >
-                Start with a problem.
-                <br />
-                <span style={{ color: green }}>
-                  Build with purpose.
-                </span>
-              </h2>
-
-              <p
-                style={{
-                  color: "rgba(255,255,255,.7)",
-                  fontSize: "14px",
-                  lineHeight: 1.9,
-                }}
-              >
-                We believe useful technology starts with understanding
-                real business and consumer needs. Our focus is on exploring
-                solutions that are practical, scalable and meaningful.
-              </p>
-            </div>
-
-            <div style={{ display: "grid", gap: "15px" }}>
-              {[
-                ["01", "Understand", "Identify real needs and opportunities."],
-                ["02", "Design", "Explore thoughtful digital solutions."],
-                ["03", "Build", "Develop practical technology experiences."],
-                ["04", "Improve", "Learn, measure and evolve continuously."],
-              ].map(([number, title, description]) => (
-                <div
-                  key={number}
-                  style={{
-                    display: "flex",
-                    gap: "20px",
-                    alignItems: "center",
-                    padding: "20px",
-                    border: "1px solid rgba(255,255,255,.12)",
-                  }}
+              <div className="flex flex-wrap gap-3.5">
+                <a
+                  href="#capabilities"
+                  className="inline-flex items-center gap-2 rounded-full bg-cu-lime px-6 py-3.5 text-sm font-extrabold text-cu-ink transition-all hover:-translate-y-0.5 hover:bg-cu-lime-hover"
                 >
-                  <span
-                    style={{
-                      color: green,
-                      fontFamily: "Outfit, sans-serif",
-                      fontSize: "23px",
-                      fontWeight: 800,
-                    }}
-                  >
-                    {number}
-                  </span>
+                  Explore Capabilities
+                  <ChevronDown size={16} />
+                </a>
 
-                  <div>
-                    <h3
-                      style={{
-                        fontFamily: "Outfit, sans-serif",
-                        fontSize: "19px",
-                        marginBottom: "5px",
-                      }}
-                    >
-                      {title}
-                    </h3>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:border-cu-lime hover:bg-cu-forest"
+                >
+                  Partner With Us
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            </div>
 
-                    <p
-                      style={{
-                        color: "rgba(255,255,255,.6)",
-                        fontSize: "12px",
-                      }}
-                    >
-                      {description}
-                    </p>
+            <div className="overflow-hidden rounded-[22px] border border-white/15 bg-white p-3 shadow-2xl">
+              <img
+                src="/images/home/tech-devices.jpg"
+                alt="Clan Fresh web storefront and Tanggy mobile app"
+                className="w-full rounded-2xl object-cover"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* 2. PLATFORM MODULES */}
+        <section className="border-b border-cu-border bg-cu-surface py-14">
+          <div className="mx-auto max-w-[1240px] px-5">
+            <div className="mb-8 text-center">
+              <div className="mb-2.5 flex items-center justify-center gap-3.5 text-xs font-extrabold uppercase tracking-[2px] text-cu-forest-mid before:h-[1.5px] before:w-14 before:bg-cu-lime-border before:content-[''] after:h-[1.5px] after:w-14 after:bg-cu-lime-border after:content-['']">
+                CONNECTED ECOSYSTEM
+              </div>
+              <h2 className="font-[var(--font-heading)] text-[28px] font-extrabold tracking-[-0.8px] text-cu-ink sm:text-[36px]">
+                Six Pillars of Our Digital Platform
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+              {platformModules.map(({ label, sub, Icon }) => (
+                <div
+                  key={label}
+                  className="flex flex-col items-center rounded-2xl border border-cu-border bg-white p-5 text-center shadow-[0_6px_18px_rgba(5,51,32,0.04)] transition-all hover:-translate-y-0.5 hover:border-cu-lime"
+                >
+                  <div className="mb-3 grid h-12 w-12 place-items-center rounded-xl bg-cu-lime-soft text-cu-forest">
+                    <Icon size={22} />
                   </div>
+                  <h3 className="mb-1 font-[var(--font-heading)] text-sm font-extrabold text-cu-ink">
+                    {label}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-cu-muted">{sub}</p>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* CTA */}
-        <section
-          style={{
-            padding: "90px 20px",
-            background: "#f3f8ef",
-            textAlign: "center",
-          }}
-        >
-          <div style={{ ...container, maxWidth: "740px" }}>
-            <Globe size={35} color={darkGreen} />
+        {/* 3. CORE CAPABILITIES */}
+        <section id="capabilities" className="bg-white py-16">
+          <div className="mx-auto max-w-[1240px] px-5">
+            <div className="mb-10 max-w-[680px]">
+              <div className="mb-2 inline-flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[1.8px] text-cu-forest-mid before:h-[2px] before:w-7 before:bg-cu-lime before:content-['']">
+                CORE CAPABILITIES
+              </div>
+              <h2 className="font-[var(--font-heading)] text-[28px] font-extrabold leading-tight tracking-[-0.8px] text-cu-ink sm:text-[38px]">
+                Powering Fresh Food Commerce at Scale.
+              </h2>
+            </div>
 
-            <h2
-              style={{
-                fontFamily: "Outfit, sans-serif",
-                fontSize: "clamp(36px, 5vw, 55px)",
-                lineHeight: 1.15,
-                margin: "22px 0",
-              }}
-            >
-              Let's explore what's
-              <br />
-              <span style={{ color: "#168044" }}>possible together.</span>
-            </h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {capabilities.map(({ icon: Icon, number, title, description, tags }) => (
+                <article
+                  key={number}
+                  className="flex flex-col justify-between rounded-[20px] border border-cu-border bg-cu-surface p-7 transition-all hover:border-cu-lime hover:bg-white hover:shadow-lg"
+                >
+                  <div>
+                    <div className="mb-5 flex items-center justify-between">
+                      <div className="grid h-12 w-12 place-items-center rounded-xl bg-cu-forest-dark text-cu-lime">
+                        <Icon size={22} />
+                      </div>
+                      <span className="font-[var(--font-heading)] text-2xl font-black text-cu-forest/25">
+                        {number}
+                      </span>
+                    </div>
 
-            <p
-              style={{
-                color: "#68716b",
-                fontSize: "14px",
-                lineHeight: 1.9,
-              }}
-            >
-              Have a technology idea, business requirement or partnership
-              opportunity? We'd love to hear from you.
-            </p>
+                    <h3 className="mb-2.5 font-[var(--font-heading)] text-xl font-extrabold text-cu-ink">
+                      {title}
+                    </h3>
+                    <p className="mb-5 text-[14.5px] leading-relaxed text-cu-muted">
+                      {description}
+                    </p>
+                  </div>
 
-            <a
-              href="/contact"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "12px",
-                marginTop: "25px",
-                padding: "16px 25px",
-                background: darkGreen,
-                color: "#fff",
-                textDecoration: "none",
-                fontSize: "13px",
-                fontWeight: 800,
-              }}
-            >
-              Talk to Our Team
-              <ArrowUpRight size={18} />
-            </a>
+                  <div className="flex flex-wrap gap-2">
+                    {tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-cu-lime-border bg-cu-lime-soft px-3 py-1 text-[11px] font-bold text-cu-forest"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. TECHNOLOGY STACK */}
+        <section className="border-y border-cu-border bg-cu-surface py-16">
+          <div className="mx-auto max-w-[1240px] px-5">
+            <div className="mb-10 text-center">
+              <div className="mb-2.5 flex items-center justify-center gap-3.5 text-xs font-extrabold uppercase tracking-[2px] text-cu-forest-mid before:h-[1.5px] before:w-14 before:bg-cu-lime-border before:content-[''] after:h-[1.5px] after:w-14 after:bg-cu-lime-border after:content-['']">
+                TECHNOLOGY ARCHITECTURE
+              </div>
+              <h2 className="font-[var(--font-heading)] text-[28px] font-extrabold tracking-[-0.8px] text-cu-ink sm:text-[38px]">
+                Built for Speed, Reliability &amp; Scale.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {technologyStack.map(({ icon: Icon, title, description }) => (
+                <div
+                  key={title}
+                  className="rounded-[18px] border border-cu-border bg-white p-6 shadow-[0_6px_18px_rgba(5,51,32,0.04)] transition-all hover:-translate-y-0.5 hover:border-cu-lime"
+                >
+                  <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-cu-lime-soft text-cu-forest">
+                    <Icon size={21} />
+                  </div>
+                  <h3 className="mb-1.5 font-[var(--font-heading)] text-lg font-extrabold text-cu-ink">
+                    {title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-cu-muted">
+                    {description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. ENGINEERING APPROACH + CTA */}
+        <section className="bg-white py-16">
+          <div className="mx-auto max-w-[1240px] px-5">
+            <div className="grid grid-cols-1 items-center gap-8 rounded-[24px] bg-cu-forest-dark p-8 text-white shadow-[0_20px_48px_rgba(5,51,32,0.16)] lg:grid-cols-[1.2fr_0.8fr] lg:p-12">
+              <div>
+                <span className="mb-2 block text-xs font-extrabold uppercase tracking-[2px] text-cu-lime">
+                  OUR ENGINEERING PHILOSOPHY
+                </span>
+                <h2 className="mb-4 font-[var(--font-heading)] text-[28px] font-extrabold leading-tight sm:text-[36px]">
+                  Simple for Customers. Powerful Behind the Scenes.
+                </h2>
+                <ul className="mb-7 flex flex-col gap-3">
+                  {engineeringPrinciples.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2.5 text-sm text-white/85"
+                    >
+                      <CheckCircle2
+                        size={17}
+                        className="shrink-0 text-cu-lime"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-3.5">
+                  <Link
+                    href="/businesses"
+                    className="inline-flex items-center gap-2 rounded-full bg-cu-lime px-6 py-3.5 text-sm font-extrabold text-cu-ink transition-all hover:-translate-y-0.5 hover:bg-cu-lime-hover"
+                  >
+                    See Our Brands in Action
+                    <ArrowRight size={16} />
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:border-cu-lime hover:bg-cu-forest"
+                  >
+                    Connect With Us
+                    <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-sm">
+                <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-cu-lime">
+                    Platform Readiness
+                  </span>
+                  <span className="rounded-full bg-cu-lime/20 px-2.5 py-0.5 text-[11px] font-bold text-cu-lime">
+                    Active
+                  </span>
+                </div>
+                <div className="space-y-3 text-sm">
+                  <div className="flex justify-between text-white/85">
+                    <span>Order Routing</span>
+                    <strong className="text-cu-lime">Real-time</strong>
+                  </div>
+                  <div className="flex justify-between text-white/85">
+                    <span>Cold-Chain Tracking</span>
+                    <strong className="text-cu-lime">End-to-End</strong>
+                  </div>
+                  <div className="flex justify-between text-white/85">
+                    <span>Partner Sync</span>
+                    <strong className="text-cu-lime">Automated</strong>
+                  </div>
+                  <div className="flex justify-between text-white/85">
+                    <span>Payment Security</span>
+                    <strong className="text-cu-lime">Encrypted</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </main>

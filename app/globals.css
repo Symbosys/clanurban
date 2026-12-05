@@ -1,56 +1,98 @@
-
+﻿
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-/* =====================================
-   GLOBAL STYLES
-===================================== */
-
+/* ===================================================
+   SINGLE SOURCE OF TRUTH: CLAN URBAN THEME COLORS
+   Edit :root variables below to re-theme the entire site.
+   =================================================== */
 :root {
-  --green: #76df20;
-  --dark-green: #064b2c;
-  --deep-green: #003d27;
-  --text: #151a16;
-  --white: #ffffff;
+  --cu-lime: #9be832;
+  --cu-lime-hover: #8ad824;
+  --cu-lime-soft: #eef9e3;
+  --cu-lime-border: #d5ebc0;
+
+  --cu-forest-dark: #053320;
+  --cu-forest: #07442b;
+  --cu-forest-mid: #0d5838;
+
+  --cu-ink: #0d1f18;
+  --cu-text: #151a16;
+  --cu-muted: #4f6157;
+  --cu-surface: #f7faf5;
+  --cu-border: #e4ece1;
+  --cu-white: #ffffff;
+
+  /* Sub-brand accent (Tanggy) */
+  --cu-tanggy-purple: #5b197d;
+  --cu-tanggy-purple-hover: #471163;
+  --cu-tanggy-gold: #fdf2dc;
+
+  /* Legacy aliases mapped to the unified theme */
+  --green: var(--cu-lime);
+  --dark-green: var(--cu-forest);
+  --deep-green: var(--cu-forest-dark);
+  --text: var(--cu-text);
+  --white: var(--cu-white);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@theme inline {
+  --color-cu-lime: var(--cu-lime);
+  --color-cu-lime-hover: var(--cu-lime-hover);
+  --color-cu-lime-soft: var(--cu-lime-soft);
+  --color-cu-lime-border: var(--cu-lime-border);
+  --color-cu-forest-dark: var(--cu-forest-dark);
+  --color-cu-forest: var(--cu-forest);
+  --color-cu-forest-mid: var(--cu-forest-mid);
+  --color-cu-ink: var(--cu-ink);
+  --color-cu-muted: var(--cu-muted);
+  --color-cu-surface: var(--cu-surface);
+  --color-cu-border: var(--cu-border);
+  --color-cu-tanggy-purple: var(--cu-tanggy-purple);
+  --color-cu-tanggy-purple-hover: var(--cu-tanggy-purple-hover);
+  --color-cu-tanggy-gold: var(--cu-tanggy-gold);
+
+  --font-sans: "DM Sans", sans-serif;
+  --font-heading: "Outfit", sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-body {
-  font-family: "DM Sans", sans-serif;
-  color: var(--text);
-  background: white;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
+  html {
+    scroll-behavior: smooth;
+  }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+  body {
+    font-family: "DM Sans", sans-serif;
+    color: var(--text);
+    background: white;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
 
-img {
-  display: block;
-  max-width: 100%;
-}
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
+  img {
+    display: block;
+    max-width: 100%;
+  }
 
-section[id] {
-  scroll-margin-top: 82px;
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  section[id] {
+    scroll-margin-top: 82px;
+  }
 }
 
 ::selection {
@@ -3608,4 +3650,3 @@ body {
     gap: 15px;
   }
 }
-

@@ -1,61 +1,81 @@
-
+import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import {
-  ArrowUpRight,
+  ArrowRight,
+  ChevronDown,
   Eye,
-  Target,
+  Compass,
   Leaf,
   Users,
-  Globe,
-  Lightbulb,
   Network,
+  Lightbulb,
+  Sparkles,
+  CheckCircle2,
   TrendingUp,
 } from "lucide-react";
 
 export const metadata = {
   title: "Our Vision | Clan Urban Private Limited",
   description:
-    "Discover Clan Urban's vision to build a connected food ecosystem through consumer brands, technology and innovation.",
-};
-
-const green = "#76df20";
-const darkGreen = "#064b2c";
-const dark = "#10251a";
-
-const container = {
-  width: "min(1180px, calc(100% - 48px))",
-  margin: "0 auto",
+    "Discover Clan Urban's vision to build a connected food ecosystem through consumer brands, technology, and innovation.",
 };
 
 const pillars = [
   {
-    icon: Leaf,
+    Icon: Leaf,
     number: "01",
     title: "Better Food Experiences",
     description:
-      "Building food-focused brands and experiences around quality, freshness, convenience and everyday consumer needs.",
+      "Building food-focused brands around uncompromised quality, freshness, hygiene, and everyday convenience.",
   },
   {
-    icon: Users,
+    Icon: Users,
     number: "02",
     title: "Consumer Connections",
     description:
-      "Creating meaningful connections between consumers, food brands and the experiences they value.",
+      "Creating lasting trust between modern households, local kitchens, and the food brands they rely on daily.",
   },
   {
-    icon: Network,
+    Icon: Network,
     number: "03",
     title: "Connected Ecosystem",
     description:
-      "Exploring opportunities to bring different food businesses, platforms and operations closer together.",
+      "Uniting sourcing, cold-chain operations, vendor portals, and last-mile delivery on one cohesive platform.",
   },
   {
-    icon: Lightbulb,
+    Icon: Lightbulb,
     number: "04",
     title: "Technology & Innovation",
     description:
-      "Using thoughtful innovation and digital solutions to explore better ways of serving consumers.",
+      "Applying thoughtful digital solutions and data insights to continuously elevate how India buys food.",
+  },
+];
+
+const ecosystemNodes = [
+  {
+    badge: "Consumer Brand 01",
+    name: "Clan Fresh™",
+    role: "Fresh Meat & Seafood",
+    description:
+      "Hygienically sourced chicken, mutton, fish, and seafood delivered fresh to your doorstep.",
+    href: "/businesses/clan-fresh",
+  },
+  {
+    badge: "Consumer Brand 02",
+    name: "Tanggy™",
+    role: "Local Kitchens & Meals",
+    description:
+      "Authentic biryanis, rice bowls, and regional meals connecting food lovers with trusted local kitchens.",
+    href: "/businesses/tanggy",
+  },
+  {
+    badge: "Core Enabler",
+    name: "Clan Urban Tech",
+    role: "Digital & Logistics Backbone",
+    description:
+      "Customer apps, vendor portals, delivery management, and cloud systems powering every order.",
+    href: "/technology",
   },
 ];
 
@@ -64,628 +84,255 @@ export default function VisionPage() {
     <>
       <Navbar />
 
-      <main
-        style={{
-          background: "#fff",
-          color: "#151a16",
-          fontFamily: "DM Sans, sans-serif",
-          overflow: "hidden",
-        }}
-      >
-        {/* HERO */}
-        <section
-          style={{
-            position: "relative",
-            minHeight: "650px",
-            display: "flex",
-            alignItems: "center",
-            color: "#fff",
-            backgroundImage:
-              "linear-gradient(90deg, rgba(0,35,23,.97), rgba(0,45,29,.78), rgba(0,0,0,.3)), url('https://images.unsplash.com/photo-1472396961693-142e6e269027?q=85&w=1800')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
-          <div style={container}>
-            <div style={{ maxWidth: "850px", padding: "110px 0" }}>
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  color: green,
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                <span
-                  style={{
-                    width: "26px",
-                    height: "2px",
-                    background: green,
-                  }}
-                />
-                OUR VISION
-              </span>
+      <main className="bg-white text-cu-ink">
+        {/* 1. HERO SECTION */}
+        <section className="relative overflow-hidden bg-cu-forest-dark py-16 text-white lg:py-20">
+          <div
+            className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-cu-lime/15 blur-3xl"
+            aria-hidden="true"
+          />
 
-              <h1
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(45px, 7vw, 84px)",
-                  lineHeight: 1.06,
-                  letterSpacing: "-3px",
-                  margin: "27px 0",
-                }}
-              >
-                Building a Better
-                <br />
-                <span style={{ color: green }}>
-                  Food Ecosystem.
-                </span>
+          <div className="relative z-[2] mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-5 lg:grid-cols-[1.08fr_0.92fr]">
+            <div>
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cu-lime/30 bg-white/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[2px] text-cu-lime">
+                <Eye size={13} />
+                OUR VISION
+              </div>
+
+              <h1 className="mb-5 font-[var(--font-heading)] text-[38px] font-extrabold leading-[1.08] tracking-[-1.5px] sm:text-[52px] lg:text-[58px]">
+                Building India&apos;s Most Trusted{" "}
+                <span className="text-cu-lime">Food Ecosystem.</span>
               </h1>
 
-              <p
-                style={{
-                  maxWidth: "640px",
-                  color: "rgba(255,255,255,.78)",
-                  fontSize: "15px",
-                  lineHeight: 1.9,
-                }}
-              >
-                Our vision is to bring together food brands, consumers,
-                digital platforms and technology to create a more connected,
-                convenient and meaningful food ecosystem.
+              <p className="mb-8 max-w-[540px] text-[17px] leading-[1.65] text-white/85">
+                We envision a connected food commerce landscape where
+                technology, transparency, and consumer-first brands make fresh,
+                safe, and delicious food effortless for every household.
               </p>
 
-              <a
-                href="#vision-statement"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "12px",
-                  marginTop: "30px",
-                  padding: "16px 25px",
-                  background: green,
-                  color: darkGreen,
-                  textDecoration: "none",
-                  fontSize: "13px",
-                  fontWeight: 800,
-                }}
-              >
-                Explore Our Vision
-                <ArrowUpRight size={18} />
-              </a>
-            </div>
-          </div>
+              <div className="flex flex-wrap gap-3.5">
+                <a
+                  href="#pillars"
+                  className="inline-flex items-center gap-2 rounded-full bg-cu-lime px-6 py-3.5 text-sm font-extrabold text-cu-ink transition-all hover:-translate-y-0.5 hover:bg-cu-lime-hover"
+                >
+                  Explore Our Pillars
+                  <ChevronDown size={16} />
+                </a>
 
-          <div
-            style={{
-              position: "absolute",
-              bottom: "30px",
-              right: "max(24px, calc((100% - 1180px) / 2))",
-              color: "rgba(255,255,255,.7)",
-              fontSize: "10px",
-              fontWeight: 800,
-              letterSpacing: "2px",
-            }}
-          >
-            THINK BIGGER. BUILD BETTER.
+                <Link
+                  href="/businesses"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:border-cu-lime hover:bg-cu-forest"
+                >
+                  Our Businesses
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-[22px] border border-white/15 shadow-2xl">
+              <img
+                src="/images/pages/vision-ecosystem.jpg"
+                alt="Connected Indian food-tech ecosystem"
+                className="h-[320px] w-full object-cover sm:h-[380px]"
+              />
+            </div>
           </div>
         </section>
 
-        {/* VISION STATEMENT */}
-        <section
-          id="vision-statement"
-          style={{ padding: "110px 0" }}
-        >
-          <div
-            style={{
-              ...container,
-              display: "grid",
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(100%, 350px), 1fr))",
-              gap: "65px",
-              alignItems: "center",
-            }}
-          >
-            <div>
-              <span
-                style={{
-                  color: "#168044",
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                THE BIGGER PICTURE
-              </span>
-
-              <h2
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(36px, 5vw, 55px)",
-                  lineHeight: 1.12,
-                  letterSpacing: "-2px",
-                  margin: "22px 0",
-                }}
-              >
-                More than individual
-                <br />
-                <span style={{ color: "#168044" }}>
-                  food businesses.
-                </span>
-              </h2>
-
-              <p
-                style={{
-                  color: "#68716b",
-                  fontSize: "14px",
-                  lineHeight: 1.9,
-                }}
-              >
-                We see an opportunity to build beyond individual food
-                offerings. Our long-term vision is to explore how consumer
-                brands, food experiences, business operations and technology
-                can work together as part of a connected ecosystem.
-              </p>
-
-              <p
-                style={{
-                  color: "#68716b",
-                  fontSize: "14px",
-                  lineHeight: 1.9,
-                  marginTop: "15px",
-                }}
-              >
-                We want to approach this journey with a consumer-first mindset,
-                thoughtful innovation and a commitment to creating meaningful
-                value over time.
-              </p>
-            </div>
-
-            <div
-              style={{
-                minHeight: "430px",
-                position: "relative",
-                display: "grid",
-                placeItems: "center",
-                background: "#f1f7ed",
-              }}
-            >
-              <div
-                style={{
-                  width: "220px",
-                  height: "220px",
-                  borderRadius: "50%",
-                  background: darkGreen,
-                  color: green,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "12px",
-                  boxShadow: "0 20px 60px rgba(6,75,44,.16)",
-                }}
-              >
-                <Globe size={55} />
-                <strong
-                  style={{
-                    fontFamily: "Outfit, sans-serif",
-                    fontSize: "19px",
-                  }}
-                >
-                  CLAN URBAN
-                </strong>
-                <span style={{ fontSize: "9px", letterSpacing: "2px" }}>
-                  ONE CONNECTED VISION
-                </span>
+        {/* 2. VISION & DIRECTION */}
+        <section className="bg-white py-16">
+          <div className="mx-auto max-w-[1240px] px-5">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+              <div className="rounded-[22px] border border-cu-border bg-cu-surface p-8 sm:p-10">
+                <div className="mb-3 inline-flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[1.8px] text-cu-forest-mid before:h-[2px] before:w-7 before:bg-cu-lime before:content-['']">
+                  LONG-TERM PURPOSE
+                </div>
+                <h2 className="mb-4 font-[var(--font-heading)] text-[28px] font-extrabold leading-tight text-cu-ink sm:text-[36px]">
+                  Innovating Food. Enriching Lives.
+                </h2>
+                <p className="mb-4 text-[15.5px] leading-[1.75] text-cu-muted">
+                  Food is central to every Indian home, yet fresh protein and
+                  everyday meal discovery still suffer from fragmented quality
+                  and inconsistent standards.
+                </p>
+                <p className="text-[15.5px] leading-[1.75] text-cu-muted">
+                  Clan Urban Private Limited is bridging this gap by building
+                  focused consumer brands backed by modern logistics, food
+                  safety discipline, and scalable technology.
+                </p>
               </div>
 
-              {[
-                { Icon: Leaf, top: "10%", left: "10%" },
-                { Icon: Users, top: "10%", right: "10%" },
-                { Icon: Network, bottom: "10%", left: "10%" },
-                { Icon: Lightbulb, bottom: "10%", right: "10%" },
-              ].map(({ Icon, ...position }, index) => (
+              <div className="flex flex-col justify-between rounded-[22px] bg-cu-forest-dark p-8 text-white sm:p-10">
+                <div>
+                  <div className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-cu-lime text-cu-ink">
+                    <Compass size={22} />
+                  </div>
+                  <span className="mb-2 block text-xs font-extrabold uppercase tracking-[2px] text-cu-lime">
+                    North Star
+                  </span>
+                  <h3 className="font-[var(--font-heading)] text-2xl font-extrabold leading-snug">
+                    &ldquo;Freshness, taste, and convenience delivered with
+                    integrity.&rdquo;
+                  </h3>
+                </div>
+
+                <div className="mt-6 flex items-center gap-2 border-t border-white/15 pt-5 text-xs font-bold text-white/80">
+                  <Sparkles size={15} className="text-cu-lime" />
+                  <span>Clan Urban Private Limited</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. FOUR STRATEGIC PILLARS */}
+        <section
+          id="pillars"
+          className="border-y border-cu-border bg-cu-surface py-16"
+        >
+          <div className="mx-auto max-w-[1240px] px-5">
+            <div className="mb-10 text-center">
+              <div className="mb-2.5 flex items-center justify-center gap-3.5 text-xs font-extrabold uppercase tracking-[2px] text-cu-forest-mid before:h-[1.5px] before:w-14 before:bg-cu-lime-border before:content-[''] after:h-[1.5px] after:w-14 after:bg-cu-lime-border after:content-['']">
+                STRATEGIC PILLARS
+              </div>
+              <h2 className="font-[var(--font-heading)] text-[28px] font-extrabold tracking-[-0.8px] text-cu-ink sm:text-[38px]">
+                Four Pillars Shaping Our Future
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {pillars.map(({ Icon, number, title, description }) => (
                 <div
-                  key={index}
-                  style={{
-                    position: "absolute",
-                    ...position,
-                    width: "58px",
-                    height: "58px",
-                    display: "grid",
-                    placeItems: "center",
-                    background: "#fff",
-                    color: darkGreen,
-                    boxShadow: "0 8px 25px rgba(0,0,0,.06)",
-                  }}
+                  key={number}
+                  className="flex flex-col justify-between rounded-[18px] border border-cu-border bg-white p-6 shadow-[0_6px_20px_rgba(5,51,32,0.04)] transition-all hover:-translate-y-0.5 hover:border-cu-lime"
                 >
-                  <Icon size={25} />
+                  <div>
+                    <div className="mb-5 flex items-center justify-between">
+                      <div className="grid h-12 w-12 place-items-center rounded-xl bg-cu-lime-soft text-cu-forest">
+                        <Icon size={22} />
+                      </div>
+                      <span className="font-[var(--font-heading)] text-sm font-extrabold text-cu-forest-mid/60">
+                        {number}
+                      </span>
+                    </div>
+                    <h3 className="mb-2 font-[var(--font-heading)] text-lg font-extrabold text-cu-ink">
+                      {title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-cu-muted">
+                      {description}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* FOUR PILLARS */}
-        <section
-          style={{
-            padding: "105px 0",
-            background: "#f4f8f2",
-          }}
-        >
-          <div style={container}>
-            <div
-              style={{
-                maxWidth: "700px",
-                textAlign: "center",
-                margin: "0 auto 55px",
-              }}
-            >
-              <span
-                style={{
-                  color: "#168044",
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                OUR VISION PILLARS
-              </span>
-
-              <h2
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(36px, 5vw, 53px)",
-                  lineHeight: 1.15,
-                  margin: "20px 0",
-                }}
-              >
-                Four ideas. One
-                <br />
-                <span style={{ color: "#168044" }}>
-                  shared direction.
-                </span>
-              </h2>
-
-              <p
-                style={{
-                  color: "#68716b",
-                  fontSize: "14px",
-                  lineHeight: 1.9,
-                }}
-              >
-                These pillars represent the principles behind our ambition
-                to build a connected food ecosystem.
-              </p>
-            </div>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns:
-                  "repeat(auto-fit, minmax(240px, 1fr))",
-                gap: "18px",
-              }}
-            >
-              {pillars.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <article
-                    key={item.number}
-                    style={{
-                      padding: "32px 26px",
-                      background: "#fff",
-                      border: "1px solid #e5eee3",
-                      minHeight: "280px",
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: "55px",
-                          height: "55px",
-                          display: "grid",
-                          placeItems: "center",
-                          background: "#eaf7df",
-                          color: darkGreen,
-                        }}
-                      >
-                        <Icon size={25} />
-                      </div>
-
-                      <span
-                        style={{
-                          fontFamily: "Outfit, sans-serif",
-                          color: "#cbd7c9",
-                          fontSize: "28px",
-                          fontWeight: 800,
-                        }}
-                      >
-                        {item.number}
-                      </span>
-                    </div>
-
-                    <h3
-                      style={{
-                        fontFamily: "Outfit, sans-serif",
-                        fontSize: "22px",
-                        margin: "28px 0 12px",
-                      }}
-                    >
-                      {item.title}
-                    </h3>
-
-                    <p
-                      style={{
-                        color: "#68716b",
-                        fontSize: "13px",
-                        lineHeight: 1.8,
-                      }}
-                    >
-                      {item.description}
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ECOSYSTEM */}
-        <section style={{ padding: "110px 0" }}>
-          <div style={container}>
-            <div style={{ marginBottom: "50px" }}>
-              <span
-                style={{
-                  color: "#168044",
-                  fontSize: "11px",
-                  fontWeight: 800,
-                  letterSpacing: "2px",
-                }}
-              >
-                OUR BUSINESS ECOSYSTEM
-              </span>
-
-              <h2
-                style={{
-                  fontFamily: "Outfit, sans-serif",
-                  fontSize: "clamp(36px, 5vw, 52px)",
-                  lineHeight: 1.15,
-                  margin: "20px 0",
-                }}
-              >
-                Different strengths.
-                <br />
-                <span style={{ color: "#168044" }}>
-                  One larger vision.
-                </span>
+        {/* 4. CONNECTED ECOSYSTEM */}
+        <section className="bg-white py-16">
+          <div className="mx-auto max-w-[1240px] px-5">
+            <div className="mb-10 max-w-[680px]">
+              <div className="mb-2 inline-flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[1.8px] text-cu-forest-mid before:h-[2px] before:w-7 before:bg-cu-lime before:content-['']">
+                UNIFIED ECOSYSTEM
+              </div>
+              <h2 className="font-[var(--font-heading)] text-[28px] font-extrabold leading-tight tracking-[-0.8px] text-cu-ink sm:text-[38px]">
+                One Vision. Multiple Food Experiences.
               </h2>
             </div>
 
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns:
-                  "repeat(auto-fit, minmax(260px, 1fr))",
-                gap: "20px",
-              }}
-            >
-              {[
-                {
-                  name: "Clan Fresh",
-                  category: "FRESH FOOD & SEAFOOD",
-                  description:
-                    "Exploring fresh food choices, quality and everyday convenience.",
-                  image:
-                    "https://images.unsplash.com/photo-1542838132-92c53300491e?q=85&w=800",
-                  href: "/businesses/clan-fresh",
-                },
-                {
-                  name: "Tanggy",
-                  category: "FOOD EXPERIENCES",
-                  description:
-                    "Exploring food discovery, meals and connections with local kitchens.",
-                  image:
-                    "https://images.unsplash.com/photo-1547592180-85f173990554?q=85&w=800",
-                  href: "/businesses/tanggy",
-                },
-                {
-                  name: "Technology",
-                  category: "DIGITAL INNOVATION",
-                  description:
-                    "Exploring digital platforms and technology-led business experiences.",
-                  image:
-                    "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=85&w=800",
-                  href: "/technology",
-                },
-              ].map((item) => (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {ecosystemNodes.map((node) => (
                 <article
-                  key={item.name}
-                  style={{
-                    border: "1px solid #e8eee8",
-                    background: "#fff",
-                  }}
+                  key={node.name}
+                  className="flex flex-col justify-between rounded-[20px] border border-cu-border bg-cu-surface p-7 transition-all hover:-translate-y-0.5 hover:border-cu-lime hover:bg-white hover:shadow-lg"
                 >
-                  <div
-                    style={{
-                      height: "220px",
-                      backgroundImage: `url("${item.image}")`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                    }}
-                  />
-
-                  <div style={{ padding: "25px" }}>
-                    <span
-                      style={{
-                        color: "#168044",
-                        fontSize: "10px",
-                        fontWeight: 800,
-                        letterSpacing: "1.5px",
-                      }}
-                    >
-                      {item.category}
+                  <div>
+                    <span className="mb-3 inline-block rounded-full border border-cu-lime-border bg-cu-lime-soft px-3 py-1 text-[11px] font-bold text-cu-forest">
+                      {node.badge}
                     </span>
-
-                    <h3
-                      style={{
-                        fontFamily: "Outfit, sans-serif",
-                        fontSize: "25px",
-                        margin: "12px 0",
-                      }}
-                    >
-                      {item.name}
+                    <h3 className="font-[var(--font-heading)] text-2xl font-extrabold text-cu-ink">
+                      {node.name}
                     </h3>
-
-                    <p
-                      style={{
-                        color: "#68716b",
-                        fontSize: "13px",
-                        lineHeight: 1.8,
-                      }}
-                    >
-                      {item.description}
+                    <p className="mb-3 text-xs font-bold uppercase tracking-wider text-cu-forest-mid">
+                      {node.role}
                     </p>
-
-                    <a
-                      href={item.href}
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "8px",
-                        marginTop: "18px",
-                        color: darkGreen,
-                        fontSize: "13px",
-                        fontWeight: 800,
-                        textDecoration: "none",
-                      }}
-                    >
-                      Explore
-                      <ArrowUpRight size={16} />
-                    </a>
+                    <p className="mb-6 text-sm leading-relaxed text-cu-muted">
+                      {node.description}
+                    </p>
                   </div>
+
+                  <Link
+                    href={node.href}
+                    className="inline-flex items-center gap-2 text-sm font-bold text-cu-forest hover:text-cu-forest-dark"
+                  >
+                    Explore More
+                    <ArrowRight size={15} />
+                  </Link>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* FUTURE */}
-        <section
-          style={{
-            padding: "100px 0",
-            background: dark,
-            color: "#fff",
-          }}
-        >
-          <div style={{ ...container, maxWidth: "850px", textAlign: "center" }}>
-            <Eye size={38} color={green} />
+        {/* 5. FUTURE OUTLOOK & CTA */}
+        <section className="bg-white pb-16">
+          <div className="mx-auto max-w-[1240px] px-5">
+            <div className="grid grid-cols-1 items-center gap-8 rounded-[24px] bg-cu-forest-dark p-8 text-white shadow-[0_20px_48px_rgba(5,51,32,0.16)] lg:grid-cols-[1.2fr_0.8fr] lg:p-12">
+              <div>
+                <span className="mb-2 block text-xs font-extrabold uppercase tracking-[2px] text-cu-lime">
+                  LOOKING AHEAD
+                </span>
+                <h2 className="mb-3 font-[var(--font-heading)] text-[28px] font-extrabold leading-tight sm:text-[36px]">
+                  Growing Responsibly Across India.
+                </h2>
+                <p className="mb-6 max-w-[560px] text-[15px] leading-relaxed text-white/80">
+                  As we expand into new neighbourhoods and cities, our focus
+                  remains unchanged: empowering local partners, upholding
+                  100% food safety compliance, and delighting customers every
+                  day.
+                </p>
 
-            <span
-              style={{
-                display: "block",
-                marginTop: "25px",
-                color: green,
-                fontSize: "11px",
-                fontWeight: 800,
-                letterSpacing: "2px",
-              }}
-            >
-              LOOKING AHEAD
-            </span>
+                <div className="flex flex-wrap gap-3.5">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 rounded-full bg-cu-lime px-6 py-3.5 text-sm font-extrabold text-cu-ink transition-all hover:-translate-y-0.5 hover:bg-cu-lime-hover"
+                  >
+                    Partner With Us
+                    <ArrowRight size={16} />
+                  </Link>
+                  <Link
+                    href="/technology"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:border-cu-lime hover:bg-cu-forest"
+                  >
+                    Explore Our Technology
+                    <ArrowRight size={16} />
+                  </Link>
+                </div>
+              </div>
 
-            <h2
-              style={{
-                fontFamily: "Outfit, sans-serif",
-                fontSize: "clamp(38px, 6vw, 65px)",
-                lineHeight: 1.12,
-                margin: "22px 0",
-              }}
-            >
-              The future is built
-              <br />
-              <span style={{ color: green }}>one meaningful step at a time.</span>
-            </h2>
-
-            <p
-              style={{
-                maxWidth: "650px",
-                margin: "0 auto",
-                color: "rgba(255,255,255,.7)",
-                fontSize: "14px",
-                lineHeight: 1.9,
-              }}
-            >
-              Our vision is a long-term commitment to learning, building
-              and evolving. We want every step to contribute to a more
-              connected and thoughtful food ecosystem.
-            </p>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section
-          style={{
-            padding: "85px 20px",
-            background: "#f2f7ef",
-            textAlign: "center",
-          }}
-        >
-          <div style={{ ...container, maxWidth: "740px" }}>
-            <TrendingUp size={36} color={darkGreen} />
-
-            <h2
-              style={{
-                fontFamily: "Outfit, sans-serif",
-                fontSize: "clamp(35px, 5vw, 54px)",
-                lineHeight: 1.15,
-                margin: "22px 0",
-              }}
-            >
-              Be part of
-              <br />
-              <span style={{ color: "#168044" }}>the journey ahead.</span>
-            </h2>
-
-            <p
-              style={{
-                color: "#68716b",
-                fontSize: "14px",
-                lineHeight: 1.9,
-              }}
-            >
-              Let's connect to explore ideas, opportunities and partnerships
-              that align with our vision.
-            </p>
-
-            <a
-              href="/contact"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "12px",
-                marginTop: "25px",
-                padding: "16px 25px",
-                background: darkGreen,
-                color: "#fff",
-                textDecoration: "none",
-                fontWeight: 800,
-                fontSize: "13px",
-              }}
-            >
-              Connect With Us
-              <ArrowUpRight size={18} />
-            </a>
+              <div className="space-y-3 rounded-2xl border border-white/15 bg-white/5 p-6">
+                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-cu-lime">
+                  <TrendingUp size={15} />
+                  <span>Growth Priorities</span>
+                </div>
+                {[
+                  "Expanding hyperlocal cold-chain hubs",
+                  "Onboarding trusted local kitchen partners",
+                  "Continuous customer experience innovation",
+                ].map((goal) => (
+                  <div
+                    key={goal}
+                    className="flex items-center gap-2.5 text-sm text-white/85"
+                  >
+                    <CheckCircle2
+                      size={16}
+                      className="shrink-0 text-cu-lime"
+                    />
+                    <span>{goal}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       </main>
