@@ -61,19 +61,25 @@ export default function Navbar() {
                   onMouseEnter={() => setDropdownOpen(true)}
                   onMouseLeave={() => setDropdownOpen(false)}
                 >
-                  <Link
-                    href={item.href}
-                    onClick={closeMenu}
-                    className={`relative flex items-center gap-1 whitespace-nowrap text-[13px] font-semibold transition-colors hover:text-cu-forest ${
+                  <button
+                    type="button"
+                    onClick={() => setDropdownOpen((prev) => !prev)}
+                    aria-expanded={dropdownOpen}
+                    className={`relative flex cursor-pointer items-center gap-1 whitespace-nowrap text-[13px] font-semibold transition-colors hover:text-cu-forest ${
                       isActive ? "text-cu-forest" : "text-cu-ink/85"
                     }`}
                   >
                     {item.name}
-                    <ChevronDown size={14} />
+                    <ChevronDown
+                      size={14}
+                      className={`transition-transform duration-200 ${
+                        dropdownOpen ? "rotate-180" : ""
+                      }`}
+                    />
                     {isActive && (
                       <span className="absolute -bottom-[27px] left-0 h-[3px] w-full rounded-full bg-cu-lime" />
                     )}
-                  </Link>
+                  </button>
 
                   <div
                     className={`absolute left-0 top-[68px] w-48 rounded-xl border border-cu-border bg-white p-2 shadow-xl transition-all duration-200 ${
@@ -144,26 +150,43 @@ export default function Navbar() {
           <div className="flex flex-col gap-1">
             {navItems.map((item) => (
               <div key={item.name}>
-                <Link
-                  href={item.href}
-                  onClick={closeMenu}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-cu-ink hover:bg-cu-lime-soft hover:text-cu-forest"
-                >
-                  {item.name}
-                </Link>
-                {item.dropdown && (
-                  <div className="ml-4 flex flex-col gap-1 border-l border-cu-border pl-3">
-                    {item.dropdown.map((sub) => (
-                      <Link
-                        key={sub.name}
-                        href={sub.href}
-                        onClick={closeMenu}
-                        className="block rounded-lg px-3 py-1.5 text-xs font-semibold text-cu-muted hover:text-cu-forest"
-                      >
-                        {sub.name}
-                      </Link>
-                    ))}
-                  </div>
+                {item.dropdown ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setDropdownOpen((prev) => !prev)}
+                      aria-expanded={dropdownOpen}
+                      className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-cu-ink hover:bg-cu-lime-soft hover:text-cu-forest"
+                    >
+                      <span>{item.name}</span>
+                      <ChevronDown
+                        size={15}
+                        className={`transition-transform duration-200 ${
+                          dropdownOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    <div className="ml-4 flex flex-col gap-1 border-l border-cu-border pl-3">
+                      {item.dropdown.map((sub) => (
+                        <Link
+                          key={sub.name}
+                          href={sub.href}
+                          onClick={closeMenu}
+                          className="block rounded-lg px-3 py-1.5 text-xs font-semibold text-cu-muted hover:text-cu-forest"
+                        >
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <Link
+                    href={item.href}
+                    onClick={closeMenu}
+                    className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-cu-ink hover:bg-cu-lime-soft hover:text-cu-forest"
+                  >
+                    {item.name}
+                  </Link>
                 )}
               </div>
             ))}

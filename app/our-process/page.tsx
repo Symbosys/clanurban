@@ -121,65 +121,30 @@ export default function OurProcessPage() {
       <main style={{ background: "#fff", color: dark }}>
 
         {/* HERO */}
-        <section
-          style={{
-            background: green,
-            color: "#fff",
-            padding: "105px 0 100px",
-            overflow: "hidden",
-            position: "relative",
-          }}
-        >
+        <section className="relative overflow-hidden border-b border-neutral-200/80 bg-[#fcfdfc] py-10 lg:py-14">
           <div
-            style={{
-              position: "absolute",
-              width: "440px",
-              height: "440px",
-              borderRadius: "50%",
-              background: "rgba(139,220,53,.12)",
-              filter: "blur(85px)",
-              right: "-100px",
-              top: "-140px",
-            }}
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(#dfe3e0_1px,transparent_1px)] [background-size:26px_26px] opacity-55"
+            aria-hidden="true"
           />
 
-          <div style={{ ...container, position: "relative" }}>
-            <div
-              style={{
-                color: lime,
-                fontSize: "12px",
-                fontWeight: 800,
-                letterSpacing: "3px",
-                marginBottom: "20px",
-              }}
-            >
+          <div className="relative mx-auto max-w-[1240px] px-5">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#d8f1a8] bg-[#f4fce7] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[1.8px] text-[#3f6a0c]">
+              <span className="h-2 w-2 rounded-full bg-[#b8f34b]" />
               THE CLAN URBAN APPROACH
             </div>
 
-            <h1
-              style={{
-                fontSize: "clamp(42px, 7vw, 74px)",
-                lineHeight: 1.08,
-                letterSpacing: "-3px",
-                maxWidth: "850px",
-                margin: "0 0 25px",
-                fontWeight: 800,
-              }}
-            >
-              From source
-              <br />
-              to <span style={{ color: lime }}>your kitchen.</span>
+            <h1 className="mb-4 max-w-[780px] font-[var(--font-heading)] text-[34px] font-extrabold leading-[1.06] tracking-[-1.2px] text-[#13231e] sm:text-[46px] lg:text-[54px]">
+              From source to{" "}
+              <span className="relative z-10 inline-block">
+                your kitchen.
+                <span
+                  className="absolute bottom-1 left-0 -z-10 h-2.5 w-full rounded-xs bg-[#b8f34b]/75"
+                  aria-hidden="true"
+                />
+              </span>
             </h1>
 
-            <p
-              style={{
-                color: "rgba(255,255,255,.78)",
-                fontSize: "17px",
-                lineHeight: 1.9,
-                maxWidth: "650px",
-                margin: 0,
-              }}
-            >
+            <p className="max-w-[640px] text-[15.5px] leading-[1.72] text-[#4e5a56]">
               Explore the important considerations behind fresh meat,
               poultry, fish and seafood — from sourcing awareness and
               hygienic handling to product information and customer care.

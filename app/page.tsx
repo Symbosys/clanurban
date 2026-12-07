@@ -156,35 +156,37 @@ export default function Home() {
         {/* 1. HERO SECTION */}
         <section
           id="home"
-          className="relative flex min-h-[540px] items-center overflow-hidden bg-cu-forest-dark"
+          className="relative overflow-hidden border-b border-neutral-200/80 bg-[#fcfdfc]"
         >
-          <div className="absolute inset-0 z-[1] opacity-35 md:left-[34%] md:opacity-100">
-            <img
-              src="/images/home/hero-food-skyline.jpg"
-              alt="Fresh chicken, mutton, and seafood with modern Indian city skyline"
-              className="h-full w-full object-cover object-center"
-            />
-          </div>
-
           <div
-            className="absolute inset-0 z-[2] bg-gradient-to-b from-cu-forest-dark/95 to-cu-forest-dark/85 md:bg-[linear-gradient(102deg,var(--cu-forest-dark)_0%,var(--cu-forest-dark)_44%,rgba(5,51,32,0.88)_54%,rgba(5,51,32,0.15)_68%,rgba(5,51,32,0)_80%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(#dfe3e0_1px,transparent_1px)] [background-size:26px_26px] opacity-55"
             aria-hidden="true"
           />
 
-          <div
-            className="pointer-events-none absolute -bottom-[12%] -top-[12%] left-[41%] z-[2] hidden w-[240px] rotate-12 rounded-[50%] border-l-[12px] border-cu-lime opacity-90 md:block"
-            aria-hidden="true"
-          />
+          <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-5 py-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 lg:py-14">
+            <div>
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[1.8px] text-[#4e5a56] shadow-xs">
+                <span className="inline-flex items-end gap-[2px]" aria-hidden="true">
+                  <span className="h-2 w-[2.5px] rounded-full bg-[#b8f34b]" />
+                  <span className="h-3 w-[2.5px] rounded-full bg-[#b8f34b]" />
+                  <span className="h-4 w-[2.5px] rounded-full bg-[#b8f34b]" />
+                </span>
+                Clan Urban (OPC) Private Limited
+              </div>
 
-          <div className="relative z-[3] mx-auto w-full max-w-[1240px] px-5 py-16 lg:py-20">
-            <div className="max-w-[560px] text-white">
-              <h1 className="mb-5 font-[var(--font-heading)] text-[38px] font-extrabold leading-[1.08] tracking-[-1.5px] sm:text-[50px] lg:text-[60px]">
-                Reimagining the
-                <br />
-                Way <span className="text-cu-lime">India</span> Buys Food.
+              <h1 className="mb-5 font-[var(--font-heading)] text-[38px] font-extrabold leading-[1.06] tracking-[-1.5px] text-[#13231e] sm:text-[48px] lg:text-[56px]">
+                Reimagining the Way{" "}
+                <span className="relative z-10 inline-block">
+                  India
+                  <span
+                    className="absolute bottom-1 left-0 -z-10 h-3 w-full rounded-xs bg-[#b8f34b]/75"
+                    aria-hidden="true"
+                  />
+                </span>{" "}
+                Buys Food.
               </h1>
 
-              <p className="mb-8 max-w-[500px] text-[17px] leading-[1.65] text-white/90">
+              <p className="mb-7 max-w-[520px] text-[16px] leading-[1.7] text-[#4e5a56]">
                 Clan Urban Private Limited is a technology-driven food commerce
                 company building consumer brands, digital platforms and
                 connected food ecosystems.
@@ -193,7 +195,7 @@ export default function Home() {
               <div className="flex flex-wrap gap-3.5">
                 <a
                   href="#businesses"
-                  className="inline-flex items-center gap-2 rounded-full bg-cu-lime px-6 py-3.5 text-sm font-extrabold text-cu-ink transition-all hover:-translate-y-0.5 hover:bg-cu-lime-hover"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#b8f34b] px-7 py-3.5 text-sm font-extrabold text-[#13231e] shadow-[0_8px_20px_-6px_rgba(184,243,75,0.7)] transition-all hover:-translate-y-0.5 hover:bg-[#a9e63a]"
                 >
                   Explore Our Brands
                   <ArrowRight size={16} />
@@ -201,11 +203,37 @@ export default function Home() {
 
                 <a
                   href="#about"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-cu-forest-dark/75 px-6 py-3.5 text-sm font-bold text-white transition-all hover:border-cu-lime hover:bg-cu-forest"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#13231e]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#13231e] transition-all hover:border-[#13231e] hover:bg-neutral-50"
                 >
                   Know More About Us
                   <ChevronDown size={16} />
                 </a>
+              </div>
+            </div>
+
+            <div className="relative pb-4 sm:pb-6">
+              <div className="overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-100 shadow-[0_24px_55px_-16px_rgba(19,35,30,0.16)]">
+                <img
+                  src="/images/home/hero-food-skyline.jpg"
+                  alt="Fresh chicken, mutton, and seafood with modern Indian city skyline"
+                  className="h-[300px] w-full object-cover object-center sm:h-[360px] lg:h-[400px]"
+                />
+              </div>
+
+              <div className="mt-3 flex items-center gap-3 rounded-2xl bg-[#13231e] px-4 py-2.5 text-white shadow-xl sm:absolute sm:bottom-1 sm:left-4 sm:mt-0">
+                <span className="inline-flex items-end gap-[3px]" aria-hidden="true">
+                  <span className="h-2 w-1 rounded-full bg-[#b8f34b]" />
+                  <span className="h-3.5 w-1 rounded-full bg-[#b8f34b]" />
+                  <span className="h-4.5 w-1 rounded-full bg-[#b8f34b]" />
+                </span>
+                <div>
+                  <span className="block text-[9px] font-bold uppercase tracking-[1.5px] text-[#b8f34b]">
+                    Operating Brands
+                  </span>
+                  <span className="text-xs font-semibold text-white">
+                    Clan Fresh &amp; Tanggy
+                  </span>
+                </div>
               </div>
             </div>
           </div>

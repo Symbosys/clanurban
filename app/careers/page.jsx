@@ -106,25 +106,31 @@ export default function CareersPage() {
 
       <main className="bg-white text-cu-ink">
         {/* 1. HERO SECTION */}
-        <section className="relative overflow-hidden bg-cu-forest-dark py-16 text-white lg:py-20">
+        <section className="relative overflow-hidden border-b border-neutral-200/80 bg-[#fcfdfc] py-10 lg:py-14">
           <div
-            className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-cu-lime/15 blur-3xl"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(#dfe3e0_1px,transparent_1px)] [background-size:26px_26px] opacity-55"
             aria-hidden="true"
           />
 
           <div className="relative z-[2] mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-10 px-5 lg:grid-cols-[1.08fr_0.92fr]">
             <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cu-lime/30 bg-white/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[2px] text-cu-lime">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#d8f1a8] bg-[#f4fce7] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[1.8px] text-[#3f6a0c]">
                 <Sparkles size={13} />
                 CAREERS AT CLAN URBAN
               </div>
 
-              <h1 className="mb-5 font-[var(--font-heading)] text-[38px] font-extrabold leading-[1.08] tracking-[-1.5px] sm:text-[52px] lg:text-[58px]">
+              <h1 className="mb-4 font-[var(--font-heading)] text-[34px] font-extrabold leading-[1.06] tracking-[-1.2px] text-[#13231e] sm:text-[46px] lg:text-[52px]">
                 Build the Future of{" "}
-                <span className="text-cu-lime">Food Commerce.</span>
+                <span className="relative z-10 inline-block">
+                  Food Commerce.
+                  <span
+                    className="absolute bottom-1 left-0 -z-10 h-2.5 w-full rounded-xs bg-[#b8f34b]/75"
+                    aria-hidden="true"
+                  />
+                </span>
               </h1>
 
-              <p className="mb-8 max-w-[540px] text-[17px] leading-[1.65] text-white/85">
+              <p className="mb-7 max-w-[540px] text-[15.5px] leading-[1.7] text-[#4e5a56]">
                 Be part of our journey to revolutionize how India discovers and
                 receives fresh meat, seafood, and everyday meals — powered by
                 quality and technology.
@@ -133,7 +139,7 @@ export default function CareersPage() {
               <div className="flex flex-wrap gap-3.5">
                 <a
                   href="#opportunities"
-                  className="inline-flex items-center gap-2 rounded-full bg-cu-lime px-6 py-3.5 text-sm font-extrabold text-cu-ink transition-all hover:-translate-y-0.5 hover:bg-cu-lime-hover"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#b8f34b] px-6 py-3 text-sm font-extrabold text-[#13231e] shadow-[0_8px_20px_-6px_rgba(184,243,75,0.7)] transition-all hover:-translate-y-0.5 hover:bg-[#a9e63a]"
                 >
                   Explore Career Areas
                   <ChevronDown size={16} />
@@ -141,7 +147,7 @@ export default function CareersPage() {
 
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3.5 text-sm font-bold text-white transition-all hover:border-cu-lime hover:bg-cu-forest"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#13231e]/20 bg-white px-6 py-3 text-sm font-semibold text-[#13231e] transition-all hover:border-[#13231e] hover:bg-neutral-50"
                 >
                   Connect With Us
                   <ArrowRight size={16} />
@@ -149,7 +155,7 @@ export default function CareersPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-[22px] border border-white/15 shadow-2xl">
+            <div className="overflow-hidden rounded-3xl border border-neutral-200 shadow-[0_24px_55px_-16px_rgba(19,35,30,0.16)]">
               <img
                 src="/images/home/careers-team.jpg"
                 alt="Clan Urban team"
